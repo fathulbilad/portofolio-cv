@@ -1,10 +1,9 @@
 # Music room sources
 
-The collection contains sixteen full albums chosen by the site owner. Album titles,
-artists, release years, and artwork are verified against the official Spotify
-album pages and oEmbed metadata. The original two records were verified October
-23, 2026; the next seven were verified October 24, 2026, and the latest seven
-were verified October 25, 2026.
+The collection contains twenty records chosen by the site owner. Titles, artists,
+release years, and artwork are verified against the official Spotify album pages
+and oEmbed metadata. The first sixteen records were verified October 23–25, 2026;
+the four latest additions were verified November 16, 2026.
 
 | Album | Artist | Spotify release year | Official album | oEmbed metadata |
 | --- | --- | --- | --- | --- |
@@ -24,6 +23,10 @@ were verified October 25, 2026.
 | KIDS SEE GHOSTS | KIDS SEE GHOSTS | 2018 | [Album](https://open.spotify.com/album/6pwuKxMUkNg673KETsXPUV) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F6pwuKxMUkNg673KETsXPUV) |
 | I LAY DOWN MY LIFE FOR YOU | JPEGMAFIA | 2024 | [Album](https://open.spotify.com/album/1ezs1QD5SYQ6LtxpC9y5I2) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1ezs1QD5SYQ6LtxpC9y5I2) |
 | Madvillainy | Madvillain | 2004 | [Album](https://open.spotify.com/album/61809gZj46tFYs0g4s51nu) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F61809gZj46tFYs0g4s51nu) |
+| 23 | HYUKOH | 2017 | [Album](https://open.spotify.com/album/2VDNZYzubQxFNOR3qD1K9B) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F2VDNZYzubQxFNOR3qD1K9B) |
+| WHACK'S MUSEUM | Tierra Whack | 2026 | [Album](https://open.spotify.com/album/5OlJvlgQzs91tQGuTQO0QW) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5OlJvlgQzs91tQGuTQO0QW) |
+| Why Lawd? | NxWorries | 2024 | [Album](https://open.spotify.com/album/0LlzHi8Erl8zpTumqt88Qe) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F0LlzHi8Erl8zpTumqt88Qe) |
+| ii | Denzel Curry & Kenny Beats | 2026 | [Album](https://open.spotify.com/album/4yO2uzc6AgadKUtGIBCZwK) | [Metadata](https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F4yO2uzc6AgadKUtGIBCZwK) |
 
 Faces uses the 2021 Spotify streaming edition.
 
@@ -53,8 +56,8 @@ Faint decorative grooves are clipped to the same morphing contour. The original
 Odds & Ends silhouette is independent of the record contour.
 The React Bits Option Wheel previews covers while browsing; clicking a cover
 or activating an item opens the Spotify player below it. Changing the wheel
-selection closes the previous player and ends playback. All sixteen albums remain
-available, including on desktop and tablet; the room does not mount on phones.
+selection closes the previous player and ends playback. The collection is
+available on desktop and tablet; the room does not mount on phones.
 
 Selecting a record loads its cover from Spotify's image CDN. Opening its player
 loads the Spotify embed,

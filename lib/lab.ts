@@ -202,6 +202,42 @@ export const musicRecords: { title: string; artist: string; year: string; type: 
     url: "https://open.spotify.com/album/61809gZj46tFYs0g4s51nu",
     cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02da34f488b06d08d90618b040",
   },
+  {
+    title: "23",
+    artist: "HYUKOH",
+    year: "2017",
+    type: "album",
+    spotifyId: "2VDNZYzubQxFNOR3qD1K9B",
+    url: "https://open.spotify.com/album/2VDNZYzubQxFNOR3qD1K9B",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b0b72f94905f2321564a20f",
+  },
+  {
+    title: "WHACK'S MUSEUM",
+    artist: "Tierra Whack",
+    year: "2026",
+    type: "album",
+    spotifyId: "5OlJvlgQzs91tQGuTQO0QW",
+    url: "https://open.spotify.com/album/5OlJvlgQzs91tQGuTQO0QW",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020e48abf1eeb5487ee399e455",
+  },
+  {
+    title: "Why Lawd?",
+    artist: "NxWorries",
+    year: "2024",
+    type: "album",
+    spotifyId: "0LlzHi8Erl8zpTumqt88Qe",
+    url: "https://open.spotify.com/album/0LlzHi8Erl8zpTumqt88Qe",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02794bfd9705f40bfb3be95ef4",
+  },
+  {
+    title: "ii",
+    artist: "Denzel Curry & Kenny Beats",
+    year: "2026",
+    type: "album",
+    spotifyId: "4yO2uzc6AgadKUtGIBCZwK",
+    url: "https://open.spotify.com/album/4yO2uzc6AgadKUtGIBCZwK",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e33108f47dbaec59793f0932",
+  },
 ];
 
 export const labProjects = [
