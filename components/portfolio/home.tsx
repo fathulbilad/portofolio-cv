@@ -184,25 +184,20 @@ export function PortfolioHome({ fontClass }: { fontClass: string }) {
   const record = useRef<HTMLButtonElement>(null);
   const flipLabel = (en ? "Flip record to side " : "Balik ke sisi ") + (reverse ? "A" : "B");
   function flip() {
-    const disc = record.current;
-    if (!disc || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const disc = record.current?.querySelector("svg");
+    if (!disc?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReverse((value) => !value);
       return;
     }
     if (disc.getAnimations().some((animation) => animation.id === "flip")) return;
-    const turn = disc.animate(
-      [{ transform: getComputedStyle(disc).transform }, { transform: "rotateY(90deg) rotate(-14deg) scale(.91)" }],
-      { id: "flip", duration: 240, easing: "ease-in" },
-    );
+
+    // Swap the label at peak tilt. Going all the way to 90° hides the disc edge-on.
+    const flat = { transform: "rotateY(0deg) scale(1)" };
+    const tilted = { transform: `rotateY(${reverse ? -30 : 30}deg) scale(.94)` };
+    const turn = disc.animate([flat, tilted], { id: "flip", duration: 200, easing: "ease-in-out" });
     turn.onfinish = () => {
-      setReverse(!reverse);
-      disc.animate(
-        [
-          { transform: "rotateY(-90deg) rotate(10deg) scale(.91)" },
-          { transform: `rotate(${reverse ? 11 : -12}deg)` },
-        ],
-        { id: "flip", duration: 360, easing: "cubic-bezier(.17,.86,.24,1)" },
-      );
+      setReverse((value) => !value);
+      disc.animate([tilted, flat], { id: "flip", duration: 320, easing: "cubic-bezier(.17,.86,.24,1)" });
     };
   }
 

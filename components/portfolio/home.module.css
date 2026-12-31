@@ -176,7 +176,6 @@
   left: 50%;
   width: 54%;
   aspect-ratio: 1;
-  perspective: 1800px;
   display: grid;
   place-items: center;
 }
@@ -186,10 +185,14 @@
   height: 100%;
   display: block;
   position: absolute;
-  transform: rotate(11deg);
+  perspective: 1800px;
   isolation: isolate;
 }
+/* The button stays still. In-plane rotation is independent of the flip transform. */
 .record svg {
+  pointer-events: none;
+  rotate: 11deg;
+  transition: rotate 0.45s cubic-bezier(0.23, 0.95, 0.4, 1);
   width: 100%;
   display: block;
   overflow: visible;
@@ -212,18 +215,15 @@
   left: 62%;
 }
 
-.reverse .record {
-  transform: rotate(-12deg);
+.reverse .record svg {
+  rotate: -12deg;
 }
 @media (hover: hover) and (pointer: fine) {
-  .record {
-    transition: transform 0.55s cubic-bezier(0.23, 0.95, 0.4, 1);
+  .record:hover svg {
+    rotate: 4deg;
   }
-  .record:hover {
-    transform: rotate(4deg);
-  }
-  .reverse .record:hover {
-    transform: rotate(-6deg);
+  .reverse .record:hover svg {
+    rotate: -6deg;
   }
 }
 .catalog {
