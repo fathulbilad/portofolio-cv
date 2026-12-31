@@ -110,7 +110,7 @@ try {
     const result = evaluate(navigateToPage, href);
     assert.ok(result.arrived && result.sameDocument, `${href} must use a standalone page without reloading the document`);
     assert.equal(result.animation, "rise-in", "Mobile sections should have a light entrance animation.");
-    assert.equal(result.duration, "0.3s");
+    assert.equal(result.duration, "0.24s");
   }
   browser(["set", "media", "light", "reduced-motion"]);
   assert.equal(evaluate(() => getComputedStyle(document.querySelector(".section-page")).animationName), "none");

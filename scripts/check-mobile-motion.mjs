@@ -24,6 +24,22 @@ function browser(args, input) {
   return execFileSync("agent-browser", ["--session", session, ...args], { encoding: "utf8", input, timeout: 30000 }).trim();
 }
 function evaluate(fn) { return JSON.parse(browser(["eval", "--stdin"], `(${fn.toString()})()`)); }
+function checkCoverMotion(enabled) {
+  const motion = evaluate(() => {
+    const row = document.querySelector("#tracks details");
+    const title = getComputedStyle(document.querySelector(".portfolio-home h1"));
+    const bio = getComputedStyle(document.querySelector(".portfolio-home main p"));
+    row.open = true;
+    const result = {
+      stagger: title.animationName !== "none" && parseFloat(bio.animationDelay) > parseFloat(title.animationDelay),
+      reveal: getComputedStyle(row.querySelector("summary + div")).animationDuration === "0.2s",
+      press: getComputedStyle(row.querySelector("summary")).transitionProperty.includes("scale"),
+    };
+    row.open = false;
+    return result;
+  });
+  assert.deepEqual(motion, { stagger: enabled, reveal: enabled, press: enabled });
+}
 function assertDecorativeMotionOff(label) {
   const state = evaluate(() => ({
     effects: [...document.querySelectorAll(".portfolio-home details, .certificate-fan-card, .lanyard-static .welcome-badge")]
@@ -39,6 +55,10 @@ try {
   browser(["wait", "--fn", "!!document.querySelector('.portfolio-home button[aria-pressed]')"]);
   assertDecorativeMotionOff("Mobile homepage");
   browser(["wait", "--load", "networkidle"]);
+  checkCoverMotion(true);
+  browser(["set", "media", "light", "reduced-motion"]);
+  checkCoverMotion(false);
+  browser(["set", "media", "light"]);
   evaluate(() => document.querySelector('a[href="/certificates"]').click());
   browser(["wait", "--fn", "!!document.querySelector('.route-drawer')"]);
   assert.equal(evaluate(() => document.querySelectorAll(".certificate-fan-card").length), 5);
@@ -66,6 +86,7 @@ try {
   browser(["open", url.href]);
   assertDecorativeMotionOff("Mobile breakpoint");
   browser(["set", "viewport", "1280", "900"]);
+  checkCoverMotion(false);
   evaluate(() => document.querySelector('a[href="/certificates"]').click());
   browser(["wait", "--fn", "window.__mobileMotion.styleWrites > 0"]);
   console.log("Mobile section, certificate, badge and desktop motion checks passed.");

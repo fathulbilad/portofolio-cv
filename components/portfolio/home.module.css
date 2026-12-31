@@ -281,7 +281,7 @@
 .sleeve summary::-webkit-details-marker {
   display: none;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .sleeve summary,
   .out {
     transition: color 0.16s;
@@ -514,6 +514,57 @@
   }
   .sleeve nav {
     gap: 11px;
+  }
+}
+@keyframes sleeve-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  /* Separate translate from the lettering's tilt and the record's flip. */
+  .sleeve h1,
+  .job,
+  .recordSpace,
+  .bio,
+  .actions {
+    animation: sleeve-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .job,
+  .recordSpace {
+    animation-delay: 45ms;
+  }
+  .bio {
+    animation-delay: 90ms;
+  }
+  .actions {
+    animation-delay: 135ms;
+  }
+
+  /* Keep native details toggling. Older browsers still get the text reveal. */
+  .sleeve details[open] .note {
+    animation: sleeve-in 200ms ease-out;
+  }
+  .sleeve details::details-content {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: clip;
+    transition:
+      grid-template-rows 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+  .sleeve details[open]::details-content {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .note a,
+  .bio a {
+    display: inline-block;
   }
 }
 @media (prefers-reduced-motion: reduce) {
