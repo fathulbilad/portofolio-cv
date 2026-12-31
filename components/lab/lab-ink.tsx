@@ -16,6 +16,15 @@ const menuContours: Record<LabSection, string> = {
   odds: "M630-100C670-30 685 20 650 80C620 140 525 145 515 220C500 300 470 325 520 390C560 440 655 435 660 500C665 555 580 570 585 630C590 685 670 675 680 740C690 800 625 815 650 880C675 940 725 975 730 1040L1660 1040L1660-100Z",
 };
 
+// Translucent strokes follow the moving edge without blurring a viewport-sized mask.
+const halftoneBands = [
+  { width: 128, opacity: 0.06 },
+  { width: 100, opacity: 0.15 },
+  { width: 78, opacity: 0.29 },
+  { width: 56, opacity: 0.5 },
+  { width: 32, opacity: 0.7 },
+];
+
 const subscribeVisibility = (notify: () => void) => {
   document.addEventListener("visibilitychange", notify);
   return () => document.removeEventListener("visibilitychange", notify);
@@ -33,9 +42,10 @@ export function LabInk({ section, mood, animated, musicPlaying = false, oddsCont
     let active = true;
     let cycle: ReturnType<typeof animate> | undefined;
     const cycleOptions = { duration: 8, ease: "easeInOut" as const, repeat: Infinity };
+    const duration = !section ? 0.5 : section === "music" || section === "projects" ? 0.85 : 0.65;
     const entry = moving && section === "music"
       ? animate(path, musicInkContours, cycleOptions)
-      : animate(path, contour, { duration: animated && visible ? (section === "music" || section === "projects" ? 0.85 : 0.65) : 0, ease: [0.45, 0, 0.25, 1] });
+      : animate(path, contour, { duration: animated && visible ? duration : 0, ease: section ? [0.45, 0, 0.25, 1] : [0.25, 0.1, 0.25, 1] });
     if (moving && section === "projects") {
       // Finish turning into the full-width sweep before starting its idle cycle.
       // Cancelling both phases prevents an old loop from restarting after exit.
@@ -50,11 +60,13 @@ export function LabInk({ section, mood, animated, musicPlaying = false, oddsCont
     <defs>
       <motion.path id="lab-ink-path" d={path} />
       <pattern id="lab-ink-dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><circle cx="4" cy="4" r="2.7" fill="#111011" /></pattern>
-      <filter id="lab-ink-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18" /></filter>
-      <mask id="lab-ink-edge"><use href="#lab-ink-path" fill="white" stroke="white" strokeWidth="67" filter="url(#lab-ink-blur)" /></mask>
       <clipPath id="lab-record-clip"><use href="#lab-ink-path" /></clipPath>
     </defs>
-    <rect x="0" y="0" width="1440" height="900" fill="url(#lab-ink-dots)" mask="url(#lab-ink-edge)" />
+    <g fill="none" stroke="url(#lab-ink-dots)" strokeLinejoin="round">
+      {halftoneBands.map(({ width, opacity }) => (
+        <use key={width} href="#lab-ink-path" strokeWidth={width} strokeOpacity={opacity} />
+      ))}
+    </g>
     <use href="#lab-ink-path" fill="#111011" />
     {section === "music" && <motion.g className={styles.musicGrooves} clipPath="url(#lab-record-clip)" fill="none" stroke="#a7e5ff" strokeWidth="1.5" initial={{ opacity: 0 }} animate={{ opacity: 0.035 }} transition={{ duration: animated ? 0.65 : 0 }}>
       {[100, 170, 240, 310, 380, 450].map(radius => <ellipse key={radius} cx="890" cy="530" rx={radius} ry={radius * 0.71} transform="rotate(-8 890 530)" />)}

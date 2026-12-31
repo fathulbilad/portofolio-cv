@@ -111,8 +111,8 @@ export function Lab() {
       timers.current.push(setTimeout(() => {
         setWipe(null);
         transitioning.current = false;
-      }, 450));
-    }, 230));
+      }, 320));
+    }, 190));
   }, [play, reduced]);
 
   useEffect(() => {

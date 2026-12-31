@@ -62,7 +62,6 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
 .lab-entry:hover span { transform: translate(2px, -2px); }
 [data-lab-arrival-focus]:focus { outline: none; }
 .lab-route-transition { --route-cover: 270ms; --route-stagger: 60ms; --route-label-in: 120ms; --route-label-delay: 210ms; --route-reveal: 450ms; --route-label-out: 150ms; position: fixed; z-index: 500; inset: 0; overflow: hidden; display: grid; place-items: center; }
-.lab-route-transition[data-destination="lab"] { --route-cover: 780ms; --route-stagger: 120ms; --route-label-in: 200ms; --route-label-delay: 600ms; --route-reveal: 960ms; --route-label-out: 250ms; }
 .lab-route-color, .lab-route-ink { position: absolute; inset: -12% -16%; transform: skewX(-11deg); background: #ff4c78; }
 .lab-route-ink { background: #111011; }
 .lab-route-transition > span { position: relative; color: #fff9e9; font: 700 clamp(28px, 4vw, 64px)/1 "Courier New", monospace; letter-spacing: -2px; transform: rotate(-7deg); }

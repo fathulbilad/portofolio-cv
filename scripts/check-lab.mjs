@@ -198,13 +198,14 @@ try {
   assert.equal(evaluate(() => document.querySelectorAll('[data-menu-highlight] > div').length), 0, "No highlight animation mounts on phones.");
   open("/lab#music");
   assert.equal(evaluate(() => document.querySelectorAll('[aria-label="Choose a record"], iframe[src*="open.spotify.com"]').length), 0, "The Music wheel and player are not mounted on phones.");
-  open("/");
-  evaluate(() => { localStorage.setItem("cv-welcome-seen", "1"); });
-  open("/");
-  assert.equal(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length), 0, "The CV entry is hidden on phones.");
+  // The responsive .lab-entry belongs to the standalone section header.
+  open("/about");
+  assert.equal(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length), 0, "The section header entry is hidden on phones.");
   browser(["set", "viewport", "1024", "768"]);
   assert.ok(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length) > 0, "The CV entry is visible on tablet.");
-  browser(["click", ".lab-entry"]);
+  open("/");
+  wait("!!document.querySelector('time') && !document.querySelector('time').innerText.includes('--')");
+  browser(["click", 'nav a[href="/lab"]']);
   assert.equal(evaluate(() => !!document.querySelector(".lab-route-transition")), true, "CV to Lab has a transition cover.");
   wait(`location.pathname === '/lab' && !document.querySelector('.lab-route-transition') && !!document.activeElement.closest('#lab-content')`);
   assert.equal(evaluate(() => !!document.querySelector("[inert]")), false, "The destination is interactive after the reveal.");

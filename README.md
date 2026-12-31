@@ -30,9 +30,9 @@ At widths of 900px and above, Certificates, Education and Contact open bottom dr
 `/lab` is the personal side of the site. Its five destinations are Life Lately,
 Games, Music, Projects, and Odds & Ends. The entrance leaves the left side open
 around “off duty. / a little corner / of my own.” Hover and keyboard focus change
-the palette and morph the black contour over 650ms: soft ink for Life Lately,
+the palette and morph the black contour over 500ms. The shapes include soft ink for Life Lately,
 angular cuts for Games, a long wave for Music, folded planes for Projects, and
-uneven lobes for Odds & Ends. The halftone border follows the same animated path.
+uneven lobes for Odds & Ends. The halftone border uses translucent dotted strokes along the animated path.
 Rapid hovers retarget the current shape; reduced motion changes shapes directly.
 Selecting a destination opens its content through an ink wipe.
 Games uses a large featured preview above a horizontally scrollable image-and-title
@@ -126,7 +126,7 @@ selection cue. Close or the first Escape closes the thoughts and restores contac
 focus; a second Escape returns to the menu. Reduced motion skips the pops,
 stagger, selection spring, and shape morph. The room mounts only on desktop/tablet.
 
-The CV's Playground link uses a roughly two-second layered pink-and-black wipe
+The CV's Playground link uses a short layered pink-and-black wipe
 that covers the outgoing page and waits for the Lab and its font before revealing
 it. Returning to the CV uses the same handoff; reduced motion uses a short opacity fade.
 Escape and the Menu button return to the entrance. URL fragments support direct
@@ -137,9 +137,9 @@ segments. Returning from any section morphs the solid fill and halftone edge
 together, with visible movement continuing after the page wipe clears. Life
 Lately also retains its existing slide to the right.
 
-The header's Playground link appears on desktop and tablet. Below 768px, and on
-short touch-only landscape screens, the entry is hidden and a direct Lab visit
-offers a return to the CV. Mobile can receive its own design later.
+The homepage links to the Playground at all widths. Standalone section headers
+hide the link below 768px and on short touch-only landscape screens. Phones
+visiting the Playground see a return link to the CV.
 
 - `lib/lab.ts`: game and record picks, starter personal notes, colors, and project
   links. The selected games, Geese album, and Tinashe album were requested by the site owner;
@@ -156,6 +156,7 @@ With a local preview running, check the Lab with:
 
 ```sh
 node scripts/check-lab.mjs http://127.0.0.1:3105
+node scripts/check-lab-motion.mjs http://127.0.0.1:3105
 node scripts/check-music.mjs http://127.0.0.1:3105
 node scripts/check-music-layout.mjs http://127.0.0.1:3105
 node scripts/check-music-scroll.mjs http://127.0.0.1:3105
@@ -169,6 +170,10 @@ highlights, fresh patterns on re-entry, stable patterns during pointer movement,
 sections, selections, artwork loading, focus restoration, browser history,
 opt-in sound, tablet layouts, hidden phone entry, reduced motion, and invalid URL
 fragment recovery.
+The motion check compares idle frame intervals with three rapid sweeps through
+the menu at 2208 × 900 and a device pixel ratio of 2. Run it on a quiet machine
+against a production build. Set `AGENT_BROWSER_EXECUTABLE_PATH` to a Chromium
+headless shell to test software rendering.
 The Projects check also samples a full sweep cycle for movement, contrast, stable
 folder placement, visibility pausing, and reduced motion.
 The focused Music check uses a test controller to exercise playback, pause,
