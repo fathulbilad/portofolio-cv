@@ -80,7 +80,7 @@ try {
   browser(["wait", "--load", "networkidle"]);
   browser(["wait", "--fn", "!['pending', 'revealing'].includes(document.documentElement.dataset.cvWelcome)"]);
   browser(["set", "offline", "on"]);
-  checkOpen("/experience", "left");
+  assert.equal(evaluate(() => document.querySelectorAll('#tracks a[href="/experience"]').length), 0);
   checkOpen("/projects/bank-indonesia", "left");
   assert.equal(evaluate(() => document.querySelector(".route-drawer h1").textContent), "Bank Indonesia");
   const nextProject = evaluate(() => document.querySelector(".track-next").getAttribute("href"));
@@ -90,7 +90,7 @@ try {
   checkOpen("/projects", "left");
   checkOpen("/projects/bank-indonesia", "left");
   closeDrawer();
-  assert.equal(evaluate(() => document.activeElement?.getAttribute("href")), "/experience");
+  assert.equal(evaluate(() => document.activeElement?.getAttribute("href")), "/projects/bank-indonesia");
   evaluate(() => window.history.forward());
   browser(["wait", "--fn", "location.pathname === '/projects/bank-indonesia' && !!document.querySelector('.route-drawer')"]);
   assert.equal(evaluate(() => document.querySelector(".route-drawer")?.dataset.side), "left");

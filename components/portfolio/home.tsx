@@ -120,7 +120,6 @@ function Work() {
         );
       })}
       <div className={styles.links}>
-        <SectionLink href="/experience">{en ? "Experience" : "Pengalaman"} ↗</SectionLink>
         <SectionLink href="/side-projects">{en ? "The Cardio Series" : "Seri Cardio"} ↗</SectionLink>
         <SectionLink href="/education">{en ? "Education" : "Pendidikan"} ↗</SectionLink>
         <SectionLink href="/certificates">{en ? "Certificates" : "Sertifikasi"} ↗</SectionLink>
