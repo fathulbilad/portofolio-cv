@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
-import { cvUrl, work } from "@/lib/portfolio";
+import { cvUrl, work, workPeriod } from "@/lib/portfolio";
 import { notes } from "@/lib/record-notes";
 import { LabRouteLink } from "./lab-route-transition";
 import { SectionLink } from "./section-link";
@@ -110,17 +110,7 @@ function Work() {
               <TrackRow index={i} title={title} description={description} />
             </summary>
             <div className={styles.note}>
-              <p>
-                <b>
-                  {en
-                    ? period
-                    : period
-                        .replace("Present", "Sekarang")
-                        .replace("Aug", "Agu")
-                        .replace("Dec", "Des")
-                        .replace("Oct", "Okt")}
-                </b>
-              </p>
+              <p><b>{workPeriod(period, lang)}</b></p>
               {story.map((line) => (
                 <p key={line}>{line}</p>
               ))}

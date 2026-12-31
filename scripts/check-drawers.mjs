@@ -82,6 +82,13 @@ try {
   browser(["set", "offline", "on"]);
   checkOpen("/experience", "left");
   checkOpen("/projects/bank-indonesia", "left");
+  assert.equal(evaluate(() => document.querySelector(".route-drawer h1").textContent), "Bank Indonesia");
+  const nextProject = evaluate(() => document.querySelector(".track-next").getAttribute("href"));
+  assert.equal(nextProject, "/projects/telkomsel");
+  checkOpen(nextProject, "left");
+  assert.equal(evaluate(() => document.querySelector(".drawer-scroll").scrollTop), 0);
+  checkOpen("/projects", "left");
+  checkOpen("/projects/bank-indonesia", "left");
   closeDrawer();
   assert.equal(evaluate(() => document.activeElement?.getAttribute("href")), "/experience");
   evaluate(() => window.history.forward());

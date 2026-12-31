@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Github, Linkedin } from "./brand-icons";
 import { useLanguage } from "@/contexts/language-context";
-import { sideProjects, cvUrl, sections, text, ui, work, type SectionKey } from "@/lib/portfolio";
+import { sideProjects, cvUrl, sections, text, ui, work, workPeriod, type SectionKey } from "@/lib/portfolio";
 import { display } from "./fonts";
 import { SectionLink } from "./section-link";
 import { CertificateGallery } from "./certificates";
@@ -20,16 +20,32 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
 
   if (project) {
     const story = t.work.cards[project.index];
+    const next = work[(project.index + 1) % work.length];
     return (
       <article className="section-content project-detail">
-        <SectionLink href="/projects" className="text-link detail-back"><ArrowLeft size={16} />{copy.projectBack}</SectionLink>
-        <p className="eyebrow">{project.company} · {project.period}</p>
-        <h1 className={display.className}>{project.title}</h1>
+        <div className="track-meta">
+          <SectionLink href="/projects" className="text-link"><ArrowLeft size={15} />{copy.projectBack}</SectionLink>
+          <span>{lang === "en" ? "Track" : "Trek"} {String(project.index + 1).padStart(2, "0")} / {String(work.length).padStart(2, "0")}</span>
+        </div>
+        <h1 className={display.className}>{project.company}</h1>
+        <div className="track-role"><strong>{project.title}</strong><span>{workPeriod(project.period, lang)}</span></div>
         <p className="intro-text">{story.problem}</p>
-        <div className="tags">{story.architecture.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        <section className="story-block"><h2>{t.work.cardLabels.decisions}</h2><ul className="readable-list">{story.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul></section>
-        <section className="story-block"><h2>{t.work.cardLabels.impact}</h2><ul className="impact-list">{story.impact.map((impact) => <li key={impact}>{impact}</li>)}</ul></section>
+        <ul className="track-stack" aria-label={copy.technologies}>
+          {story.architecture.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        <section className="story-block">
+          <h2 className={display.className}>{lang === "en" ? "My work" : "Peran saya"}</h2>
+          <ul className="readable-list">{story.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
+        </section>
+        <section className="story-block">
+          <h2 className={display.className}>{lang === "en" ? "What changed" : "Dampaknya"}</h2>
+          <ul className="impact-list">{story.impact.map((impact) => <li key={impact}>{impact}</li>)}</ul>
+        </section>
         <p className="project-credit">{t.work.employer}</p>
+        <SectionLink href={`/projects/${next.slug}`} className="track-next">
+          <span>{lang === "en" ? "Next project" : "Proyek berikutnya"}</span>
+          <strong className={display.className}>{next.company}</strong><ArrowRight />
+        </SectionLink>
       </article>
     );
   }
@@ -66,7 +82,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
         <div className="employer-block"><div className="company-monogram">MII</div><div><h2>PT Mitra Integrasi Informatika</h2><p>{copy.employer}</p><span>{copy.employerPeriod}</span></div></div>
         <h2 className="subheading">{copy.engagements}</h2>
         <div className="experience-list">{work.map((entry) => <article key={entry.slug} className="experience-entry">
-          <div className="timeline-dot" /><div className="entry-heading"><h3>{entry.company}</h3><span>{entry.period}</span></div>
+          <div className="timeline-dot" /><div className="entry-heading"><h3>{entry.company}</h3><span>{workPeriod(entry.period, lang)}</span></div>
           <p>{entry.title}</p><p className="entry-description">{t.work.cards[entry.index].decisions[0]}</p>
           <SectionLink href={`/projects/${entry.slug}`} className="text-link">{copy.readProject}<ArrowRight size={15} /></SectionLink>
         </article>)}</div>
@@ -74,7 +90,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
 
       {section === "projects" && <div className="project-list">{work.map((entry) => <SectionLink href={`/projects/${entry.slug}`} key={entry.slug} className="project-row">
         <span className="company-monogram" style={{ backgroundColor: entry.color }}>{entry.initials}</span>
-        <div><p className="project-company">{entry.company}</p><h2>{entry.title}</h2><p className="project-summary">{t.work.cards[entry.index].problem}</p><span className="project-period">{entry.period}</span></div>
+        <div><p className="project-company">{entry.company}</p><h2>{entry.title}</h2><p className="project-summary">{t.work.cards[entry.index].problem}</p><span className="project-period">{workPeriod(entry.period, lang)}</span></div>
         <ArrowUpRight size={21} className="row-arrow" />
       </SectionLink>)}</div>}
 
@@ -123,7 +139,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
 export function SectionPage({ section, slug }: { section: SectionKey; slug?: string }) {
   const { lang } = useLanguage();
   return (
-    <main key={`${section}/${slug ?? ""}`} id="main-content" className="section-page" style={{ "--section-color": sections[section].color } as React.CSSProperties}>
+    <main key={`${section}/${slug ?? ""}`} id="main-content" className="section-page">
       <SectionLink href="/" className="text-link page-back"><ArrowLeft size={17} />{ui[lang].back}</SectionLink>
       <div className="page-paper"><SectionContent section={section} slug={slug} /></div>
     </main>

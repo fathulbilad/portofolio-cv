@@ -53,6 +53,11 @@ export const sections: Record<SectionKey, { label: Copy; title: Copy; descriptio
   },
 };
 
+export function workPeriod(period: string, lang: Language) {
+  if (lang === "en") return period;
+  return period.replace("Present", "Sekarang").replace("Aug", "Agu").replace("Dec", "Des").replace("Oct", "Okt");
+}
+
 // Indices refer to the existing bilingual case studies in translations.ts.
 export const work = [
   { slug: "bank-indonesia", company: "Bank Indonesia", title: "Payment ID · Full-stack & DevOps", period: "Apr 2026 — Present", index: 0, color: "#D6EEFF", initials: "BI" },
