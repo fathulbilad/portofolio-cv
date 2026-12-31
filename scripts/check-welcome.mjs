@@ -8,9 +8,18 @@ const run = (...args) => execFileSync("agent-browser", ["--session", session, ..
   encoding: "utf8", timeout: 30000,
 }).trim();
 const disc = ".portfolio-home button[aria-pressed]";
+// A fixed blended texture forces the compositor to recombine the entire viewport on every scroll.
+function checkPaperLayer() {
+  const check = `["::before", "::after"].some(pseudo => {
+    const style = getComputedStyle(document.querySelector(".portfolio-home"), pseudo);
+    return style.content !== "none" && style.position === "fixed" && style.mixBlendMode !== "normal";
+  })`;
+  assert.equal(run("eval", check), "false", "Homepage grain must scroll without a fixed blend layer.");
+}
 try {
   run("--headed", "false", "open", url.href);
   run("wait", "--load", "networkidle");
+  checkPaperLayer();
   assert.equal(run("get", "count", "#tracks details"), "8");
   run("click", 'nav a[href="#tracks"]');
   run("click", "#tracks details:first-of-type summary");
@@ -22,6 +31,7 @@ try {
   run("press", "Enter");
   run("wait", "--fn", "!!document.querySelector('#tracks details summary')");
   run("set", "viewport", "390", "844");
+  checkPaperLayer();
   run("set", "media", "light", "reduced-motion");
   run("click", "nav button");
   run("wait", "--fn", "document.documentElement.lang === 'id'");

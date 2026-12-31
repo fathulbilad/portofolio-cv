@@ -7,11 +7,11 @@
   --marker: var(--pink);
   --mono: "Courier New", monospace;
   --big: var(--font-sleeve), Impact, sans-serif;
-}
-.sleeve {
   margin: 0;
   color: var(--black);
-  background: var(--paper);
+  /* Keep the paper in the scrolling background, without a viewport-sized blend pass. */
+  background: var(--paper) url("/paper-grain.svg") repeat;
+  overflow: clip;
   font: 16px/1.5 var(--mono);
   transition: background-color 0.4s;
 }
@@ -20,25 +20,11 @@
   --marker: var(--cream);
   --label: #ffde52;
 }
-.sleeve:after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 175 175' xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.82' d='M0 0h175v175H0z'/%3E%3C/svg%3E");
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-}
 .sleeve a:focus-visible,
 .sleeve button:focus-visible,
 .sleeve summary:focus-visible {
   outline: 3px dashed currentColor;
   outline-offset: 5px;
-}
-.sleeve {
-  overflow: clip;
-  isolation: isolate;
 }
 .sleeve header,
 .hero,
@@ -201,11 +187,7 @@
   display: block;
   position: absolute;
   transform: rotate(11deg);
-  transition: transform 0.55s cubic-bezier(0.23, 0.95, 0.4, 1);
   isolation: isolate;
-}
-.record:hover {
-  transform: rotate(4deg);
 }
 .record svg {
   width: 100%;
@@ -233,8 +215,16 @@
 .reverse .record {
   transform: rotate(-12deg);
 }
-.reverse .record:hover {
-  transform: rotate(-6deg);
+@media (hover: hover) and (pointer: fine) {
+  .record {
+    transition: transform 0.55s cubic-bezier(0.23, 0.95, 0.4, 1);
+  }
+  .record:hover {
+    transform: rotate(4deg);
+  }
+  .reverse .record:hover {
+    transform: rotate(-6deg);
+  }
 }
 .catalog {
   background: var(--black);
@@ -283,13 +273,20 @@
   list-style: none;
   padding: 23px 0;
   cursor: pointer;
-  transition: color 0.16s;
 }
 .sleeve summary::-webkit-details-marker {
   display: none;
 }
-.sleeve summary:hover,
-.out:hover,
+@media (hover: hover) and (pointer: fine) {
+  .sleeve summary,
+  .out {
+    transition: color 0.16s;
+  }
+  .sleeve summary:hover,
+  .out:hover {
+    color: var(--label);
+  }
+}
 .sleeve details[open] summary {
   color: var(--label);
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="175" viewBox="0 0 175 175">
+  <filter id="grain" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/>
+    <!-- Convert the noise to a faint black ink pattern using only its alpha channel. -->
+    <feColorMatrix type="matrix" values="0 0 0 0 0
+                                         0 0 0 0 0
+                                         0 0 0 0 0
+                                         0 0 0 .12 -.03"/>
+  </filter>
+  <path filter="url(#grain)" d="M0 0h175v175H0z"/>
+</svg>
