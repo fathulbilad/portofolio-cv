@@ -3,9 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 
 import { LanguageProvider } from "@/contexts/language-context";
-import { WelcomeIntro } from "@/components/portfolio/welcome-intro";
 import { LabRouteTransition } from "@/components/portfolio/lab-route-transition";
-import { welcomeBootstrap } from "@/lib/welcome-intro";
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
@@ -77,9 +75,8 @@ export default function RootLayout({
       className={`${manrope.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head><script dangerouslySetInnerHTML={{ __html: welcomeBootstrap }} /></head>
       <body>
-        <LanguageProvider><LabRouteTransition><WelcomeIntro>{children}</WelcomeIntro></LabRouteTransition></LanguageProvider>
+        <LanguageProvider><LabRouteTransition><div id="cv-site">{children}</div></LabRouteTransition></LanguageProvider>
       </body>
     </html>
   );

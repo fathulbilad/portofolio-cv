@@ -10,12 +10,7 @@ const session = `cv-mobile-motion-${process.pid}`;
 const directory = mkdtempSync(join(tmpdir(), "cv-mobile-motion-"));
 const probePath = join(directory, "probe.js");
 function probe() {
-  window.__mobileMotion = { pixelAnimations: 0, styleWrites: 0 };
-  const animate = Element.prototype.animate;
-  Element.prototype.animate = function (...args) {
-    if (this.classList.contains("welcome-pixel")) window.__mobileMotion.pixelAnimations++;
-    return animate.apply(this, args);
-  };
+  window.__mobileMotion = { styleWrites: 0 };
   new MutationObserver(records => {
     for (const record of records) {
       if (record.type === "attributes" && record.target.matches(".certificate-fan-card, .section-intro, .education-list > article, .contact-list > a > div")) {
@@ -31,7 +26,7 @@ function browser(args, input) {
 function evaluate(fn) { return JSON.parse(browser(["eval", "--stdin"], `(${fn.toString()})()`)); }
 function assertDecorativeMotionOff(label) {
   const state = evaluate(() => ({
-    effects: [...document.querySelectorAll(".portfolio-home .bento-card, .certificate-fan-card, .lanyard-static .welcome-badge")]
+    effects: [...document.querySelectorAll(".portfolio-home details, .certificate-fan-card, .lanyard-static .welcome-badge")]
       .filter(element => getComputedStyle(element).animationName !== "none" || getComputedStyle(element).transitionDuration.split(",").some(value => parseFloat(value) > 0)).length,
     styleWrites: window.__mobileMotion.styleWrites,
   }));
@@ -41,12 +36,7 @@ try {
   browser(["--init-script", probePath, "open", "about:blank"]);
   browser(["set", "viewport", "390", "844"]);
   browser(["open", url.href]);
-  assert.equal(evaluate(() => getComputedStyle(document.querySelector(".welcome-badge")).animationName), "welcome-swing", "Mobile must retain the badge welcome.");
-  browser(["wait", "--fn", "document.getElementById('cv-site').inert"]);
-  browser(["click", ".welcome-enter"]);
-  browser(["wait", "--fn", "document.documentElement.dataset.cvWelcome === 'done' && !document.getElementById('cv-site').inert"]);
-  assert.ok(evaluate(() => window.__mobileMotion.pixelAnimations) > 0, "The mobile entry button must use the pixel reveal.");
-  assert.equal(evaluate(() => getComputedStyle(document.getElementById("cv-site")).visibility), "visible");
+  browser(["wait", "--fn", "!!document.querySelector('.portfolio-home button[aria-pressed]')"]);
   assertDecorativeMotionOff("Mobile homepage");
   browser(["wait", "--load", "networkidle"]);
   evaluate(() => document.querySelector('a[href="/certificates"]').click());
@@ -76,10 +66,9 @@ try {
   browser(["open", url.href]);
   assertDecorativeMotionOff("Mobile breakpoint");
   browser(["set", "viewport", "1280", "900"]);
-  assert.equal(evaluate(() => getComputedStyle(document.querySelector(".portfolio-home .bento-card")).animationName), "rise-in");
   evaluate(() => document.querySelector('a[href="/certificates"]').click());
   browser(["wait", "--fn", "window.__mobileMotion.styleWrites > 0"]);
-  console.log("Mobile keeps the welcome, pixel reveal, and navigation transitions; cards, certificates, and badge remain still without 3D requests. Portrait, landscape, breakpoint, and retained desktop motion passed.");
+  console.log("Mobile section, certificate, badge and desktop motion checks passed.");
 } finally {
   try { browser(["close"]); } catch {}
   rmSync(directory, { recursive: true, force: true });

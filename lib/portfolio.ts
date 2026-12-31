@@ -63,7 +63,7 @@ export const work = [
   { slug: "indosat", company: "Indosat Ooredoo Hutchison", title: "Project Management Information System", period: "Nov 2022 — Jun 2025", index: 5, color: "#FFE0D0", initials: "IOH" },
   { slug: "astra", company: "Astra International · AUTO2000", title: "Public website & internal CMS", period: "Aug 2023 — Oct 2024", index: 6, color: "#D6EEFF", initials: "A" },
   { slug: "dexa-medica", company: "Dexa Medica", title: "Supplier portal, billing & CI/CD", period: "Nov 2021 — Nov 2022", index: 7, color: "#EDE8FF", initials: "D" },
-];
+] as const;
 
 export const sideProjects = [
   {

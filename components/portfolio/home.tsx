@@ -1,69 +1,281 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowRight, ChartNoAxesColumnIncreasing, FileText, MapPin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
-import { sideProjects, certificates, cvUrl, sections, text, ui, work, type SectionKey } from "@/lib/portfolio";
+import { cvUrl, work } from "@/lib/portfolio";
+import { notes } from "@/lib/record-notes";
+import { LabRouteLink } from "./lab-route-transition";
 import { SectionLink } from "./section-link";
-import { sectionIcons } from "./icons";
-import { LanyardDialog } from "./lanyard";
+import { Glasses, Vinyl } from "./vinyl";
+import styles from "./home.module.css";
 
-const homeSections: SectionKey[] = ["experience", "projects", "side-projects", "skills", "certificates", "education"];
+const timeZone = "Asia/Jakarta";
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit" });
+const calendar = new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "numeric" });
 
-function ExploreCard({ section }: { section: SectionKey }) {
+function CoverCopy({ reverse }: { reverse: boolean }) {
   const { lang } = useLanguage();
-  const item = sections[section];
-  const Icon = sectionIcons[section];
+  const en = lang === "en";
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const update = () => setNow(new Date());
+    const start = requestAnimationFrame(update);
+    const timer = setInterval(update, 10000);
+    return () => {
+      cancelAnimationFrame(start);
+      clearInterval(timer);
+    };
+  }, []);
+  // MII start date is November 2021. Count each year once, including overlapping projects.
+  const [month, year] = now ? calendar.format(now).split("/").map(Number) : [11, 2026];
+  const years = year - 2021 - Number(month < 11);
   return (
-    <SectionLink href={`/${section}`} className="bento-card explore-card" style={{ backgroundColor: item.color, "--card-accent": item.accent } as React.CSSProperties}>
-      <div className="card-label"><Icon size={21} strokeWidth={1.7} /><span>{text(item.label, lang)}</span></div>
-      <h2>{text(item.title, lang)}</h2>
-      <p>{text(item.description, lang)}</p>
-      <span className="card-action">{text(item.action, lang)}<ArrowRight size={15} /></span>
-      <Image src={`/illustrations/${item.illustration}`} alt="" width={180} height={180} sizes="150px" className="card-illustration" />
-    </SectionLink>
+    <div className={styles.copy}>
+      <div className={styles.loc}>
+        JAKARTA, ID &nbsp; / &nbsp;<time>{now ? clock.format(now) : "--:--"} WIB</time>
+      </div>
+      <h1 aria-label={reverse ? "Off duty" : "Fathul Bilad"}>
+        <span>{reverse ? "Off" : "Fathul"}</span>
+        <span>
+          {reverse ? (
+            "Duty"
+          ) : (
+            <>
+              Bil<span className={styles.kern}>ad</span>
+            </>
+          )}
+          <i />
+        </span>
+      </h1>
+      <div className={styles.job}>
+        {reverse
+          ? en
+            ? "Fathul Bilad, after hours"
+            : "Fathul Bilad, selepas kerja"
+          : "Full stack software engineer"}
+      </div>
+      {reverse ? (
+        <>
+          <p className={styles.bio}>
+            {en
+              ? "A game got me into its soundtrack. The soundtrack got me into an album. Anyway, that’s the short version of why my website looks like this."
+              : "Dari main game, saya jadi suka soundtrack-nya. Dari soundtrack, saya nyasar ke satu album. Singkat cerita, begitulah kenapa website saya jadi begini."}
+          </p>
+          <div className={styles.actions}>
+            <LabRouteLink href="/lab">{en ? "Into the Playground" : "Ke Playground"} ↗</LabRouteLink>
+            <a href="#tracks">{en ? "The list" : "Daftar"} ↓</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className={styles.bio}>
+            {en
+              ? `I’ve spent ${years}+ years building software at MII. Sometimes that’s a bank’s sign-up flow. Sometimes it’s tracking down the old file that broke sign-in on release day.`
+              : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Kadang bikin alur pendaftaran untuk bank. Kadang mencari file lama yang bikin pengguna gagal login setelah rilis.`}
+          </p>
+          <div className={styles.actions}>
+            <a href="#tracks">{en ? "Selected work" : "Proyek pilihan"} ↓</a>
+            <a href="https://github.com/fathulbilad">GitHub ↗</a>
+          </div>
+        </>
+      )}
+    </div>
   );
 }
 
-export function PortfolioHome() {
+function TrackRow({ index, title, description }: { index: number; title: string; description: string }) {
+  return (
+    <>
+      <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
+      <span className={styles.title}>{title}</span>
+      <span className={styles.desc}>{description}</span>
+    </>
+  );
+}
+
+function Work() {
   const { lang } = useLanguage();
-  const copy = ui[lang];
-  const statistics = [
-    { count: work.length, label: copy.clients, color: "#4A90D9" },
-    { count: sideProjects.length, label: copy.practices, color: "#D57550" },
-    { count: certificates.length, label: copy.certifications, color: "#629C78" },
+  const en = lang === "en";
+  return (
+    <>
+      <div className={styles.indexTitle}>
+        <h2>{en ? "Selected work" : "Proyek pilihan"}</h2>
+        <span>
+          {work.length} {en ? "clients through MII" : "klien melalui MII"} &nbsp;/&nbsp; 2021–
+          {en ? "present" : "sekarang"}
+        </span>
+      </div>
+      {work.map(({ slug, period }, i) => {
+        const { title } = notes[slug];
+        const [description, ...story] = notes[slug][lang];
+        return (
+          <details key={slug}>
+            <summary>
+              <TrackRow index={i} title={title} description={description} />
+            </summary>
+            <div className={styles.note}>
+              <p>
+                <b>
+                  {en
+                    ? period
+                    : period
+                        .replace("Present", "Sekarang")
+                        .replace("Aug", "Agu")
+                        .replace("Dec", "Des")
+                        .replace("Oct", "Okt")}
+                </b>
+              </p>
+              {story.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <SectionLink href={`/projects/${slug}`}>{en ? "Project details" : "Detail proyek"} ↗</SectionLink>
+            </div>
+          </details>
+        );
+      })}
+      <div className={styles.links}>
+        <SectionLink href="/experience">{en ? "Experience" : "Pengalaman"} ↗</SectionLink>
+        <SectionLink href="/side-projects">{en ? "The Cardio Series" : "Seri Cardio"} ↗</SectionLink>
+        <SectionLink href="/education">{en ? "Education" : "Pendidikan"} ↗</SectionLink>
+        <SectionLink href="/certificates">{en ? "Certificates" : "Sertifikasi"} ↗</SectionLink>
+        <SectionLink href="/about">{en ? "About me" : "Tentang saya"} ↗</SectionLink>
+        <SectionLink href="/skills">{en ? "Tools I use" : "Keahlian"} ↗</SectionLink>
+        <SectionLink href="/contact">{en ? "Contact" : "Kontak"} ↗</SectionLink>
+      </div>
+    </>
+  );
+}
+
+function OffDuty() {
+  const { lang } = useLanguage();
+  const en = lang === "en";
+  const items = [
+    [en ? "Records" : "Musik", en ? "Geese, Tinashe and the rest" : "Geese, Tinashe, dan lainnya", "/lab#music"],
+    ["Games", en ? "One more run. Probably." : "Sekali lagi. Mungkin.", "/lab#games"],
+    ["Cardio", en ? "What I practice between projects" : "Latihan di sela proyek", "/side-projects/cardio-series"],
+    ["Odds & ends", en ? "The tab I forgot to close" : "Tab yang lupa saya tutup", "/lab#odds"],
   ];
   return (
-    <main id="main-content" className="portfolio-home">
-      <div className="home-intro"><p>{copy.portfolio}</p><span><MapPin size={14} />Jakarta, Indonesia</span></div>
-      <div className="hero-grid">
-        <section className="bento-card hero-card">
-          <div className="card-label"><span className="status-dot" /><span>Full Stack · React/Next.js · Node.js</span></div>
-          <div className="hero-copy">
-            <h1>{copy.greeting}<br /><span>Fathul Bilad.</span></h1>
-            <p>{copy.heroBody}</p>
-            <div className="hero-actions"><SectionLink href="/about" className="button button-blue">{copy.intro}<ArrowRight size={17} /></SectionLink><LanyardDialog /></div>
-          </div>
-          <Image src="/illustrations/Bento1-glasses.png" alt="" width={330} height={260} sizes="(max-width: 560px) 130px, 250px" className="hero-illustration" priority />
-        </section>
-        <section className="bento-card overview-card" aria-label={copy.overview}>
-          <div className="card-label"><ChartNoAxesColumnIncreasing size={21} strokeWidth={1.7} /><span>{copy.overview}</span></div>
-          <div className="overview-body">
-            <div className="experience-ring"><div><strong>4<span>+</span></strong><span>{copy.years}</span></div></div>
-            <dl className="overview-stats">{statistics.map((stat) => <div key={stat.label}><dt><i style={{ background: stat.color }} />{stat.label}</dt><dd>{stat.count}</dd></div>)}</dl>
-          </div>
-        </section>
+    <>
+      <div className={styles.indexTitle}>
+        <h2>{en ? "Off the clock" : "Selepas kerja"}</h2>
+        <span>{en ? "From the Playground" : "Dari Playground"}</span>
       </div>
-      <div className="explore-grid">
-        {homeSections.map((section) => <ExploreCard key={section} section={section} />)}
-        <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="bento-card explore-card" style={{ backgroundColor: "#E8F3FF", "--card-accent": "#34628F" } as React.CSSProperties}>
-          <div className="card-label"><FileText size={21} strokeWidth={1.7} /><span>{copy.resume}</span></div>
-          <h2>{copy.resumeTitle}</h2><p>{copy.resumeDescription}</p>
-          <span className="card-action">{copy.openCV}<ArrowRight size={15} /></span>
-          <Image src="/illustrations/Bento8.png" alt="" width={180} height={180} sizes="150px" className="card-illustration" />
-        </a>
-        <ExploreCard section="contact" />
-      </div>
-    </main>
+      {items.map(([title, description, href], index) => {
+        const row = <TrackRow index={index} title={title} description={description} />;
+        return href.startsWith("/lab#") ? (
+          <a key={href} className={styles.out} href={href}>
+            {row}
+          </a>
+        ) : (
+          <SectionLink key={href} href={href} className={styles.out}>
+            {row}
+          </SectionLink>
+        );
+      })}
+    </>
+  );
+}
+
+export function PortfolioHome({ fontClass }: { fontClass: string }) {
+  const { lang, toggleLang } = useLanguage();
+  const en = lang === "en";
+  const [reverse, setReverse] = useState(false);
+  const record = useRef<HTMLButtonElement>(null);
+  const flipLabel = (en ? "Flip record to side " : "Balik ke sisi ") + (reverse ? "A" : "B");
+  function flip() {
+    const disc = record.current;
+    if (!disc || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReverse((value) => !value);
+      return;
+    }
+    if (disc.getAnimations().some((animation) => animation.id === "flip")) return;
+    const turn = disc.animate(
+      [{ transform: getComputedStyle(disc).transform }, { transform: "rotateY(90deg) rotate(-14deg) scale(.91)" }],
+      { id: "flip", duration: 240, easing: "ease-in" },
+    );
+    turn.onfinish = () => {
+      setReverse(!reverse);
+      disc.animate(
+        [
+          { transform: "rotateY(-90deg) rotate(10deg) scale(.91)" },
+          { transform: `rotate(${reverse ? 11 : -12}deg)` },
+        ],
+        { id: "flip", duration: 360, easing: "cubic-bezier(.17,.86,.24,1)" },
+      );
+    };
+  }
+
+  return (
+    <div className={`portfolio-home ${fontClass} ${styles.sleeve} ${reverse ? styles.reverse : ""}`}>
+      <header>
+        <button className={styles.by} onClick={flip} aria-label={flipLabel}>
+          <Glasses />
+          <span>{reverse ? "OFF" : "ON"} DUTY.</span>
+        </button>
+        <nav aria-label={en ? "Main navigation" : "Navigasi utama"}>
+          <a href="#tracks">{reverse ? (en ? "Play" : "Main") : en ? "Work" : "Karya"}</a>
+          <a className={styles.mail} href="mailto:fathulbilad@gmail.com">
+            Email
+          </a>
+          <button
+            className={styles.language}
+            onClick={toggleLang}
+            aria-label={en ? "Switch to Indonesian" : "Ganti ke bahasa Inggris"}
+          >
+            {en ? "ID" : "EN"}
+          </button>
+          <LabRouteLink href="/lab">Playground ↗</LabRouteLink>
+          <a className={styles.cv} href={cvUrl} target="_blank" rel="noopener noreferrer">
+            CV ↗
+          </a>
+        </nav>
+      </header>
+      <main id="main-content">
+        <section className={styles.hero}>
+          <CoverCopy reverse={reverse} />
+          <div className={styles.recordSpace}>
+            <button
+              className={styles.record}
+              ref={record}
+              onClick={flip}
+              aria-label={flipLabel}
+              aria-pressed={reverse}
+            >
+              <Vinyl reverse={reverse} />
+            </button>
+            <button className={styles.pin} onClick={flip}>
+              <svg
+                viewBox="0 0 100 85"
+                fill="none"
+                aria-hidden="true"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+              >
+                <path d="M8 79Q-3 32 78 24M56 8Q75 21 85 24L64 42" />
+              </svg>
+              {reverse ? (en ? "flip back" : "kembali") : en ? "flip me!" : "balik!"}
+            </button>
+          </div>
+        </section>
+        <section className={styles.catalog} id="tracks">
+          <div className={styles.inner}>{reverse ? <OffDuty /> : <Work />}</div>
+        </section>
+      </main>
+      <footer>
+        <a href="mailto:fathulbilad@gmail.com">fathulbilad@gmail.com ↗</a>
+        <button
+          className={styles.flip}
+          onClick={() => {
+            window.scrollTo(0, 0);
+            record.current?.focus({ preventScroll: true });
+            flip();
+          }}
+        >
+          {en ? "Side" : "Sisi"} {reverse ? "A" : "B"} ↗
+        </button>
+      </footer>
+    </div>
   );
 }

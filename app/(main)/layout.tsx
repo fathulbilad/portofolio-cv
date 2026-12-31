@@ -1,5 +1,4 @@
 import { PortfolioNavigation } from "@/components/portfolio/navigation";
-import { SiteHeader, SiteFooter } from "@/components/portfolio/shell";
 
 export default function MainLayout({
   children,
@@ -9,9 +8,7 @@ export default function MainLayout({
   return (
     <PortfolioNavigation>
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <SiteHeader />
       {children}
-      <SiteFooter />
     </PortfolioNavigation>
   );
 }

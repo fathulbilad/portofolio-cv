@@ -51,7 +51,7 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
   .welcome-eyebrow { display: none; }
   .welcome-content .welcome-enter { margin-top: 16px; min-height: 42px; padding: 10px 16px; }
 }
-.site-header, .site-footer, .portfolio-home { width: min(1440px, calc(100% - 80px)); margin-inline: auto; }
+.site-header, .site-footer { width: min(1440px, calc(100% - 80px)); margin-inline: auto; }
 .site-header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0 22px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; }
 .brand-mark { display: grid; place-items: center; width: 43px; height: 43px; background: #fff1b8; border: 1px solid #dfd8b0; border-radius: 13px; font-size: 24px; letter-spacing: -1.5px; }
@@ -290,7 +290,7 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
 @keyframes certificate-up { from { transform: translate(-50%, 100dvh); } to { transform: translate(-50%, 0); } }
 @keyframes certificate-down { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 100dvh); } }
 @media (max-width: 1200px) {
-  .site-header, .site-footer, .portfolio-home { width: calc(100% - 48px); }
+  .site-header, .site-footer { width: calc(100% - 48px); }
   .bento-card { padding: 24px; }
   .hero-card { min-height: 385px; }
   .hero-copy h1 { font-size: 62px; }
@@ -336,7 +336,7 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
   .certificate-fan-card { width: 90px; height: 90px; border-radius: 16px; transform: translateX(calc(var(--fan-offset) * 35px)) rotate(calc(var(--fan-offset) * 5deg)); }
 }
 @media (max-width: 560px) {
-  .site-header, .site-footer, .portfolio-home { width: calc(100% - 32px); }
+  .site-header, .site-footer { width: calc(100% - 32px); }
   .site-header { padding: 20px 0 10px; }
   .brand { font-size: 13px; gap: 9px; }
   .brand-mark { width: 36px; height: 36px; font-size: 21px; border-radius: 11px; }
