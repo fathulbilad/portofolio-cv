@@ -55,7 +55,7 @@ export const sections: Record<SectionKey, { label: Copy; title: Copy; descriptio
 
 // Indices refer to the existing bilingual case studies in translations.ts.
 export const work = [
-  { slug: "bank-indonesia", company: "Bank Indonesia", title: "Full-stack & DevOps", period: "Apr 2026 — Present", index: 0, color: "#D6EEFF", initials: "BI" },
+  { slug: "bank-indonesia", company: "Bank Indonesia", title: "Payment ID · Full-stack & DevOps", period: "Apr 2026 — Present", index: 0, color: "#D6EEFF", initials: "BI" },
   { slug: "telkomsel", company: "Telkomsel", title: "Internal Developer Platform", period: "Jan 2026 — Jun 2026", index: 1, color: "#FFE8D6", initials: "T" },
   { slug: "cimb", company: "Bank CIMB", title: "DevOps pipeline (PoC)", period: "Dec 2025 — Jan 2026", index: 2, color: "#EDE8FF", initials: "C" },
   { slug: "bank-dki", company: "Bank DKI (BPBUMD)", title: "Executive recruitment platform", period: "Jul 2025 — Dec 2025", index: 3, color: "#D8F5E8", initials: "DKI" },

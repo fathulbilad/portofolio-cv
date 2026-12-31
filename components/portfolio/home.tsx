@@ -66,8 +66,8 @@ function CoverCopy({ reverse }: { reverse: boolean }) {
             {en ? `I’ve spent ${years}+ years building software at MII. At\u00a0` : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Di\u00a0`}
             <SectionLink href="/projects/bank-indonesia">Bank Indonesia</SectionLink>
             {en
-              ? ", I work on three banking apps. I built CI/CD pipelines for all six codebases so we can ship a backend fix without touching the frontend."
-              : ", saya ikut mengembangkan tiga aplikasi perbankan. Saya membangun pipeline CI/CD untuk enam basis kode supaya frontend dan backend bisa dirilis terpisah."}
+              ? ", I build tools for participants and admins in the Payment ID program. I also built the CI/CD pipelines for all three apps across six codebases."
+              : ", saya mengembangkan aplikasi untuk peserta dan admin di proyek Payment ID. Saya juga membangun pipeline CI/CD untuk tiga aplikasi dengan enam basis kode."}
           </p>
           <div className={styles.actions}>
             <a href="#tracks">{en ? "Selected work" : "Proyek pilihan"} ↓</a>

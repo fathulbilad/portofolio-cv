@@ -36,12 +36,12 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Each of the three banking apps has its own frontend and backend. I built pipelines for all six codebases so we could release each one independently and give users the exact build that passed integration testing.",
+          problem: "Payment ID is a unique identifier in Bank Indonesia’s data infrastructure (IDSP). I worked on three applications supporting the program, including the portal where participants register and the tools admins use to manage access.",
           architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
-            "Built participant registration, admin approvals, payment consent and one-time password verification across three banking apps with Vue 3 and Node.js.",
-            "Checked permissions in both the interface and the API so only authorized users could approve requests. Integrated the services with Oracle through TypeORM and used Redis caching and batched lookups to reduce repeated queries.",
-            "Independently designed and built the CI/CD pipelines. Used Forgejo Actions to validate changes, Podman to build images and Helm to deploy them on OpenShift.",
+            "Built registration and approval workflows with Vue 3 and Node.js. I checked permissions in the interface and the API so only authorized admins could approve requests.",
+            "Connected the backend to Oracle through TypeORM. I grouped lookups and cached repeated reads in Redis to cut down on duplicate queries.",
+            "Independently designed and built CI/CD pipelines for all six codebases. Forgejo Actions checks each change, Podman builds the image and Helm deploys it to OpenShift.",
             "Moved frontend settings to runtime and verified image digests before promoting builds from system integration testing to user acceptance testing. Documented separate manual releases for preproduction and production.",
           ],
           impact: [
@@ -215,11 +215,11 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Ketiga aplikasi perbankan ini punya frontend dan backend masing-masing. Saya membangun pipeline untuk keenam basis kode supaya tim bisa merilis tiap komponen secara terpisah dan pengguna bisa menguji versi yang sama persis dengan yang lolos uji integrasi.",
+          problem: "Payment ID adalah pengenal unik dalam Infrastruktur Data Sistem Pembayaran (IDSP) Bank Indonesia. Saya mengembangkan tiga aplikasi pendukung, termasuk portal pendaftaran peserta dan alat bagi admin untuk mengelola akses.",
           architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
-            "Mengembangkan dan memelihara tiga aplikasi dengan Vue 3 dan Node.js, dari pendaftaran dan persetujuan akun peserta hingga persetujuan pembayaran dan verifikasi OTP.",
-            "Menerapkan hak akses berbasis peran di antarmuka dan API. Menghubungkan layanan ke Oracle melalui TypeORM serta memanfaatkan cache Redis dan pengambilan data secara berkelompok untuk mengurangi kueri berulang.",
+            "Membangun alur pendaftaran peserta dan persetujuan admin dengan Vue 3 dan Node.js. Saya memeriksa hak akses di antarmuka dan API agar hanya admin yang berwenang bisa menyetujui permintaan.",
+            "Menghubungkan backend ke Oracle melalui TypeORM. Saya mengelompokkan pengambilan data dan menggunakan cache Redis untuk mengurangi kueri berulang.",
             "Merancang dan membangun sendiri pipeline CI/CD untuk enam basis kode. Menggunakan Forgejo Actions untuk validasi dan pengemasan, Podman untuk membuat image, serta Helm untuk deployment di OpenShift.",
             "Memuat konfigurasi saat aplikasi berjalan dan memeriksa digest image sebelum memindahkannya dari uji integrasi sistem (SIT) ke uji penerimaan pengguna (UAT). Menyusun prosedur rilis manual terpisah untuk praproduksi dan produksi.",
           ],

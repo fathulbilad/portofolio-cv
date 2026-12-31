@@ -7,13 +7,13 @@ export const notes = {
   "bank-indonesia": {
     title: "Bank Indonesia",
     en: [
-      "Shipping three apps from six codebases",
-      "An invitation lands in your inbox. You sign up, someone approves your account, and you’re in. At Bank Indonesia, I worked on both sides of that exchange, from the participant portal to the admin tools. I also built payment consent and verification flows.",
+      "Payment ID · Three apps, six codebases",
+      "Before someone can use the participant portal, an admin has to approve their access. I worked on both sides of that exchange for Bank Indonesia’s Payment ID initiative, from the registration form to the tools admins use to review requests.",
       "Each of the three apps had its own frontend and backend. I designed and built the CI/CD pipelines for all six codebases so we could release either half independently.",
     ],
     id: [
-      "Merilis tiga aplikasi dari enam basis kode",
-      "Undangan masuk ke email. Kamu daftar, admin menyetujui akunmu, lalu kamu bisa masuk. Di Bank Indonesia, saya mengerjakan kedua sisi proses itu, dari portal peserta sampai aplikasi admin. Saya juga membangun alur persetujuan dan verifikasi pembayaran.",
+      "Payment ID · Tiga aplikasi, enam basis kode",
+      "Sebelum peserta bisa masuk ke portal, admin perlu menyetujui aksesnya. Di proyek Payment ID Bank Indonesia, saya mengerjakan kedua sisi proses ini, dari formulir pendaftaran sampai halaman admin untuk meninjau permintaan akses.",
       "Tiap aplikasi punya frontend dan backend sendiri. Saya merancang dan membangun pipeline CI/CD untuk keenam basis kode supaya tim bisa merilis frontend dan backend secara terpisah.",
     ],
   },
