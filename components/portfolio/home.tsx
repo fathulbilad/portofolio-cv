@@ -70,8 +70,8 @@ function CoverCopy({ reverse }: { reverse: boolean }) {
         <>
           <p className={styles.bio}>
             {en
-              ? `I’ve spent ${years}+ years building software at MII. Sometimes that’s a bank’s sign-up flow. Sometimes it’s tracking down the old file that broke sign-in on release day.`
-              : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Kadang bikin alur pendaftaran untuk bank. Kadang mencari file lama yang bikin pengguna gagal login setelah rilis.`}
+              ? `I’ve spent ${years}+ years building software at MII. At Bank Indonesia, I write the code behind the sign-up form and the pipelines that ship it.`
+              : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Di Bank Indonesia, saya mengerjakan alur pendaftaran sampai pipeline yang dipakai untuk merilisnya.`}
           </p>
           <div className={styles.actions}>
             <a href="#tracks">{en ? "Selected work" : "Proyek pilihan"} ↓</a>

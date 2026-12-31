@@ -7,14 +7,14 @@ export const notes = {
   "bank-indonesia": {
     title: "Bank Indonesia",
     en: [
-      "The sign-in bug after a release",
-      "The deployment finished, but some people still got the old frontend. I changed routing and cache rules in OpenResty and NGINX so they could sign in again.",
-      "I also worked on how we shipped the app. We built one image and promoted it through testing and production on OpenShift.",
+      "Shipping three apps from six codebases",
+      "An invitation lands in your inbox. You sign up, someone approves your account, and you’re in. At Bank Indonesia, I worked on both sides of that exchange, from the participant portal to the admin tools. I also built payment consent and verification flows.",
+      "Each of the three apps had its own frontend and backend. I designed and built the CI/CD pipelines for all six codebases so we could release either half independently.",
     ],
     id: [
-      "Masalah login setelah rilis",
-      "Deployment selesai, tapi sebagian pengguna masih mendapatkan versi lama aplikasi. Saya mengubah aturan routing dan cache di OpenResty dan NGINX agar mereka bisa masuk lagi.",
-      "Saya juga mengubah cara kami merilis aplikasi. Kami menggunakan satu image yang sama untuk pengujian hingga produksi di OpenShift.",
+      "Merilis tiga aplikasi dari enam basis kode",
+      "Undangan masuk ke email. Kamu daftar, admin menyetujui akunmu, lalu kamu bisa masuk. Di Bank Indonesia, saya mengerjakan kedua sisi proses itu, dari portal peserta sampai aplikasi admin. Saya juga membangun alur persetujuan dan verifikasi pembayaran.",
+      "Tiap aplikasi punya frontend dan backend sendiri. Saya merancang dan membangun pipeline CI/CD untuk keenam basis kode supaya tim bisa merilis frontend dan backend secara terpisah.",
     ],
   },
   telkomsel: {

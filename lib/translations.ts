@@ -36,14 +36,19 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Internal users needed reliable onboarding and consistent platform releases across test and production.",
-          architecture: ["Forgejo Actions", "OpenShift", "Docker", "Helm", "OpenResty / NGINX", "Bitbucket Mirroring"],
+          problem: "Each of the three banking apps had a separate frontend and backend. We needed to release them independently and know that the build we tested was the one users would validate.",
+          architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
-            "Built registration and onboarding workflows with approval steps and notifications",
-            "Led platform delivery with OpenShift, Docker, and Helm, standardizing releases across environments",
-            "Automated CI/CD and fixed post-release sign-in failures caused by stale frontend files",
+            "Developed and maintained three applications with Vue 3 and Node.js, from participant registration and approvals to payment consent and one-time password verification.",
+            "Enforced role-based permissions in both the interface and the API. Integrated the services with Oracle through TypeORM and used Redis caching and batched lookups to reduce repeated queries.",
+            "Independently designed and built CI/CD pipelines for all six codebases. Used Forgejo Actions to validate and package changes, Podman to build images and Helm to deploy them on OpenShift.",
+            "Moved frontend settings to runtime and verified image digests before promoting builds from system integration testing to user acceptance testing. Documented separate manual releases for preproduction and production.",
           ],
-          impact: ["Helped administrators manage organization and participant access", "Made releases consistent and sign-in reliable after deployment"],
+          impact: [
+            "Teams could release a backend change without redeploying the frontend and move the same tested image into user acceptance testing.",
+            "Standardized configuration across six deployment targets and wrote release checklists and rollback guides for other engineers.",
+            "Restored sign-in after a release by correcting the OpenResty and NGINX rules that served outdated frontend files.",
+          ],
         },
         {
           problem: "Teams needed a simpler way to configure repositories, applications, and deployment pipelines.",
@@ -123,12 +128,12 @@ export const translations = {
         {
           title: "Backend & APIs",
           subtitle: "Runtime \u00b7 Integration \u00b7 Access",
-          items: ["Node.js", "API Integrations", "Authentication", "Supabase Auth", "Row-Level Security"],
+          items: ["Node.js", "Express", "TypeORM", "Oracle", "Redis", "API Integrations", "Authentication", "Supabase Auth", "Row-Level Security"],
         },
         {
           title: "Delivery & Cloud",
           subtitle: "Containers \u00b7 Pipelines \u00b7 Storage",
-          items: ["OpenShift", "Docker", "Helm", "GitLab CI/CD", "Jenkins", "Google Cloud Storage"],
+          items: ["OpenShift", "Docker", "Podman", "Helm", "Forgejo Actions", "GitLab CI/CD", "Jenkins", "Google Cloud Storage"],
         },
       ],
     },
@@ -210,14 +215,19 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Pengguna internal membutuhkan onboarding yang andal dan rilis platform yang konsisten di lingkungan pengujian maupun produksi.",
-          architecture: ["Forgejo Actions", "OpenShift", "Docker", "Helm", "OpenResty / NGINX", "Bitbucket Mirroring"],
+          problem: "Ketiga aplikasi perbankan ini masing-masing punya frontend dan backend. Tim perlu merilis keduanya secara terpisah dan memastikan versi yang sudah diuji sama dengan versi yang akan diperiksa pengguna.",
+          architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
-            "Membangun alur registrasi dan onboarding dengan tahapan approval serta notifikasi",
-            "Memimpin delivery platform dengan OpenShift, Docker, dan Helm untuk menstandarkan rilis antar lingkungan",
-            "Mengotomatiskan CI/CD dan memperbaiki kegagalan login pascarilis akibat file frontend lama",
+            "Mengembangkan dan memelihara tiga aplikasi dengan Vue 3 dan Node.js, dari pendaftaran dan persetujuan akun peserta hingga persetujuan pembayaran dan verifikasi OTP.",
+            "Menerapkan hak akses berbasis peran di antarmuka dan API. Menghubungkan layanan ke Oracle melalui TypeORM serta memanfaatkan cache Redis dan pengambilan data secara berkelompok untuk mengurangi kueri berulang.",
+            "Merancang dan membangun sendiri pipeline CI/CD untuk enam basis kode. Menggunakan Forgejo Actions untuk validasi dan pengemasan, Podman untuk membuat image, serta Helm untuk deployment di OpenShift.",
+            "Memuat konfigurasi saat aplikasi berjalan dan memeriksa digest image sebelum memindahkannya dari uji integrasi sistem (SIT) ke uji penerimaan pengguna (UAT). Menyusun prosedur rilis manual terpisah untuk praproduksi dan produksi.",
           ],
-          impact: ["Membantu admin mengelola akses organisasi dan peserta", "Menjaga konsistensi rilis dan login setelah deployment"],
+          impact: [
+            "Tim bisa merilis frontend dan backend secara terpisah serta menguji image yang sama di SIT dan UAT.",
+            "Menyeragamkan konfigurasi di enam target deployment dan menulis daftar periksa rilis serta panduan rollback untuk engineer lain.",
+            "Memulihkan akses login setelah rilis dengan memperbaiki aturan OpenResty dan NGINX yang menyajikan berkas frontend versi lama.",
+          ],
         },
         {
           problem: "Tim membutuhkan cara yang lebih mudah untuk menyiapkan repositori, aplikasi, dan pipeline rilis.",
@@ -297,12 +307,12 @@ export const translations = {
         {
           title: "Backend & API",
           subtitle: "Runtime \u00b7 Integrasi \u00b7 Akses",
-          items: ["Node.js", "Integrasi API", "Autentikasi", "Supabase Auth", "Row-Level Security"],
+          items: ["Node.js", "Express", "TypeORM", "Oracle", "Redis", "Integrasi API", "Autentikasi", "Supabase Auth", "Row-Level Security"],
         },
         {
           title: "Delivery & Cloud",
           subtitle: "Container \u00b7 Pipeline \u00b7 Penyimpanan",
-          items: ["OpenShift", "Docker", "Helm", "GitLab CI/CD", "Jenkins", "Google Cloud Storage"],
+          items: ["OpenShift", "Docker", "Podman", "Helm", "Forgejo Actions", "GitLab CI/CD", "Jenkins", "Google Cloud Storage"],
         },
       ],
     },
