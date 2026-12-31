@@ -1,7 +1,5 @@
-import { Anton } from "next/font/google";
+import { display } from "@/components/portfolio/fonts";
 import { PortfolioHome } from "@/components/portfolio/home";
-
-const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-sleeve", display: "swap" });
 
 export const metadata = { alternates: { canonical: "/" } };
 

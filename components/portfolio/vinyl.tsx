@@ -50,7 +50,7 @@ export function Vinyl({ reverse }: { reverse: boolean }) {
       <path d="M320 320L32 210L49 171ZM320 320L608 430L591 469Z" fill="url(#dots)" opacity=".12" />
       <circle cx="320" cy="320" r="147" fill="var(--label)" />
       <circle cx="320" cy="320" r="139" fill="none" stroke="currentColor" strokeWidth="2" />
-      <g fontFamily="var(--big)" fontSize="25" letterSpacing="2.5" fill="currentColor" textAnchor="middle">
+      <g fontFamily="var(--big)" fontSize="23" fontWeight="900" letterSpacing="1.5" fill="currentColor" textAnchor="middle">
         <text>
           <textPath href="#arc" startOffset="50%">
             FATHUL BILAD

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Mail, MapPin, MessageCir
 import { Github, Linkedin } from "./brand-icons";
 import { useLanguage } from "@/contexts/language-context";
 import { sideProjects, cvUrl, sections, text, ui, work, type SectionKey } from "@/lib/portfolio";
+import { display } from "./fonts";
 import { SectionLink } from "./section-link";
 import { CertificateGallery } from "./certificates";
 import { sectionIcons, sideProjectIcons, skillIcons } from "./icons";
@@ -23,7 +24,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
       <article className="section-content project-detail">
         <SectionLink href="/projects" className="text-link detail-back"><ArrowLeft size={16} />{copy.projectBack}</SectionLink>
         <p className="eyebrow">{project.company} · {project.period}</p>
-        <h1>{project.title}</h1>
+        <h1 className={display.className}>{project.title}</h1>
         <p className="intro-text">{story.problem}</p>
         <div className="tags">{story.architecture.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <section className="story-block"><h2>{t.work.cardLabels.decisions}</h2><ul className="readable-list">{story.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul></section>
@@ -38,7 +39,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
       <article className="section-content project-detail">
         <SectionLink href="/side-projects" className="text-link detail-back"><ArrowLeft size={16} />{copy.sideProjectsBack}</SectionLink>
         <p className="eyebrow">{text(sections["side-projects"].label, lang)} / {practice.number} · {copy.practiceLabel}</p>
-        <h1>{practice.name}</h1>
+        <h1 className={display.className}>{practice.name}</h1>
         <p className="intro-text">{text(practice.description, lang)}</p>
         <div className="tags">{practice.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <p className="body-text">{text(practice.details, lang)}</p>
@@ -57,7 +58,7 @@ export function SectionContent({ section, slug }: { section: SectionKey; slug?: 
   return (
     <div className="section-content">
       <div className="section-intro">
-        <p className="eyebrow section-eyebrow"><SectionIcon size={17} strokeWidth={1.7} />{text(item.label, lang)}</p><h1>{text(item.title, lang)}</h1>
+        <p className="eyebrow section-eyebrow"><SectionIcon size={17} strokeWidth={1.7} />{text(item.label, lang)}</p><h1 className={display.className}>{text(item.title, lang)}</h1>
         <p className="intro-text">{text(item.description, lang)}</p>
       </div>
 

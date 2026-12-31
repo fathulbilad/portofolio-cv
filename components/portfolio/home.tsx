@@ -37,13 +37,7 @@ function CoverCopy({ reverse }: { reverse: boolean }) {
       <h1 aria-label={reverse ? "Off duty" : "Fathul Bilad"}>
         <span>{reverse ? "Off" : "Fathul"}</span>
         <span>
-          {reverse ? (
-            "Duty"
-          ) : (
-            <>
-              Bil<span className={styles.kern}>ad</span>
-            </>
-          )}
+          {reverse ? "Duty" : "Bilad"}
           <i />
         </span>
       </h1>
@@ -69,9 +63,11 @@ function CoverCopy({ reverse }: { reverse: boolean }) {
       ) : (
         <>
           <p className={styles.bio}>
+            {en ? `I’ve spent ${years}+ years building software at MII. At\u00a0` : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Di\u00a0`}
+            <SectionLink href="/projects/bank-indonesia">Bank Indonesia</SectionLink>
             {en
-              ? `I’ve spent ${years}+ years building software at MII. At Bank Indonesia, I write the code behind the sign-up form and the pipelines that ship it.`
-              : `Sudah ${years}+ tahun saya bikin aplikasi di MII. Di Bank Indonesia, saya mengerjakan alur pendaftaran sampai pipeline yang dipakai untuk merilisnya.`}
+              ? ", I work on three banking apps. I built CI/CD pipelines for all six codebases so we can ship a backend fix without touching the frontend."
+              : ", saya ikut mengembangkan tiga aplikasi perbankan. Saya membangun pipeline CI/CD untuk enam basis kode supaya frontend dan backend bisa dirilis terpisah."}
           </p>
           <div className={styles.actions}>
             <a href="#tracks">{en ? "Selected work" : "Proyek pilihan"} ↓</a>
@@ -206,7 +202,7 @@ export function PortfolioHome({ fontClass }: { fontClass: string }) {
       <header>
         <button className={styles.by} onClick={flip} aria-label={flipLabel}>
           <Glasses />
-          <span>{reverse ? "OFF" : "ON"} DUTY.</span>
+          <span>{reverse ? "Off" : "On"} Duty.</span>
         </button>
         <nav aria-label={en ? "Main navigation" : "Navigasi utama"}>
           <a href="#tracks">{reverse ? (en ? "Play" : "Main") : en ? "Work" : "Karya"}</a>

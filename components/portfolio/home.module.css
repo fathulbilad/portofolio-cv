@@ -5,14 +5,14 @@
   --paper: var(--cream);
   --label: var(--pink);
   --marker: var(--pink);
-  --mono: "Courier New", monospace;
-  --big: var(--font-sleeve), Impact, sans-serif;
+  --sans: var(--font-manrope), Arial, sans-serif;
+  --big: var(--font-sleeve), Georgia, serif;
   margin: 0;
   color: var(--black);
   /* Keep the paper in the scrolling background, without a viewport-sized blend pass. */
   background: var(--paper) url("/paper-grain.svg") repeat;
   overflow: clip;
-  font: 16px/1.5 var(--mono);
+  font: 500 16px/1.5 var(--sans);
   transition: background-color 0.4s;
 }
 .sleeve.reverse {
@@ -56,15 +56,15 @@
 }
 .by {
   gap: 13px;
-  font: 20px var(--big);
-  letter-spacing: 0.4px;
+  font: 900 21px var(--big);
+  letter-spacing: -0.05em;
 }
 .mark {
   width: 50px;
   height: 34px;
 }
 .sleeve nav {
-  font: bold 14px var(--mono);
+  font: bold 14px var(--sans);
   gap: clamp(24px, 3vw, 60px);
 }
 .sleeve nav a:hover,
@@ -116,19 +116,15 @@
   box-shadow: inset 0 0 0 1.5px var(--black);
 }
 .sleeve h1 {
-  margin: 0.16em 0 0.15em -0.02em;
-  font: 400 min(12.6vw, 207px)/0.965 var(--big);
-  letter-spacing: -0.012em;
-  text-transform: uppercase;
+  margin: 0.18em 0 0.23em -0.04em;
+  font: 900 min(12.2vw, 200px)/0.87 var(--big);
+  letter-spacing: -0.05em;
   width: fit-content;
-  transform: rotate(-4deg) skew(-5deg);
+  transform: rotate(-3deg);
   transform-origin: 20% 40%;
 }
 .sleeve h1 > span {
   display: block;
-}
-.sleeve h1 span + span {
-  padding-left: 0.012em;
 }
 .sleeve h1 i {
   display: inline-block;
@@ -137,14 +133,14 @@
   height: 0.177em;
   transform: rotate(6deg);
   border-radius: 50%;
-  margin-left: 0.025em;
+  margin-left: 0.06em;
 }
 .job {
   position: relative;
   display: inline-block;
   transform: rotate(-3deg);
   margin: -0.5em 0 0.3em 0.08em;
-  font: 400 clamp(20px, 2.1vw, 37px)/1.2 var(--big);
+  font: 800 clamp(15px, 1.53vw, 25px)/1.3 var(--sans);
   letter-spacing: 0.02em;
   color: var(--cream);
   text-transform: uppercase;
@@ -152,12 +148,21 @@
   padding: 5px 14px 6px;
 }
 .bio {
-  font:
-    clamp(16px, 1.28vw, 21px)/1.47 Arial,
-    sans-serif;
+  font: 500 clamp(16px, 1.28vw, 21px)/1.52 var(--sans);
   max-width: 28em;
   margin: 1.42em 0 1.38em;
   letter-spacing: -0.015em;
+}
+.bio a {
+  white-space: nowrap;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 0.16em;
+}
+.bio a:hover {
+  text-decoration-color: currentColor;
 }
 .actions {
   gap: 27px;
@@ -251,13 +256,12 @@
   gap: 20px;
 }
 .sleeve h2 {
-  font: 400 clamp(42px, 5.6vw, 94px)/1 var(--big);
+  font: 900 clamp(40px, 5.6vw, 94px)/1 var(--big);
   margin: 0;
-  letter-spacing: -0.018em;
-  text-transform: uppercase;
+  letter-spacing: -0.055em;
 }
 .indexTitle span {
-  font: bold 14px var(--mono);
+  font: bold 14px var(--sans);
   color: var(--paper);
   text-align: right;
 }
@@ -291,13 +295,13 @@
   color: var(--label);
 }
 .num {
-  font: bold 15px var(--mono);
+  font: 800 15px var(--sans);
+  font-variant-numeric: tabular-nums;
   color: var(--label);
 }
 .title {
-  font: 400 clamp(22px, 2.8vw, 48px)/1.16 var(--big);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font: 900 clamp(22px, 2.8vw, 48px)/1.16 var(--big);
+  letter-spacing: -0.045em;
 }
 .desc {
   font-size: clamp(13px, 1.12vw, 19px);
@@ -316,9 +320,7 @@
 }
 .note {
   margin: 0 6% 32px;
-  font:
-    clamp(16px, 1.3vw, 20px)/1.55 Arial,
-    sans-serif;
+  font: 500 clamp(16px, 1.3vw, 20px)/1.55 var(--sans);
   max-width: 655px;
 }
 .note p {
@@ -326,7 +328,7 @@
 }
 .note a,
 .links a {
-  font: 700 14px var(--mono);
+  font: 700 14px var(--sans);
   border-bottom: 1px solid;
 }
 .note a {
@@ -340,11 +342,11 @@
 }
 .sleeve footer {
   padding: 38px 0 42px;
-  font: bold 15px var(--mono);
+  font: bold 15px var(--sans);
 }
 .sleeve footer .flip {
-  font: 24px var(--big);
-  text-transform: uppercase;
+  font: 900 24px var(--big);
+  letter-spacing: -0.045em;
   transform: rotate(-3deg);
 }
 @media (max-width: 940px) {
@@ -401,20 +403,21 @@
     display: block;
     padding: 35px 0 42px;
   }
-  .sleeve h1 {
-    font-size: 19.8vw;
-    margin: 0.32em 0 0.18em;
+  .copy {
     position: relative;
-    z-index: 1;
+  }
+  .sleeve h1 {
+    font-size: 17vw;
+    margin: 0.32em 0 0.3em -0.04em;
   }
   .recordSpace {
-    width: 60%;
-    left: 61%;
-    top: 14vw;
+    width: 51%;
+    left: 62%;
+    top: calc(35px + 6vw);
   }
   .pin {
     font-size: clamp(16px, 4.7vw, 22px);
-    left: 21%;
+    left: 17%;
     bottom: 100%;
     transform: rotate(-7deg);
   }
@@ -426,12 +429,13 @@
     font: 16px Arial;
   }
   .job {
-    font-size: clamp(16px, 3.8vw, 23px);
+    box-shadow: 0 0 0 3px var(--paper);
+    font-size: clamp(13px, 3.5vw, 21px);
     padding: 4px 9px;
   }
   .bio {
     max-width: 30em;
-    margin: 24px 0 20px;
+    margin: max(24px, 11vw - 22px) 0 20px;
   }
   .actions {
     font-size: 14px;
@@ -504,7 +508,7 @@
 }
 @media (max-width: 359px) {
   .job {
-    font-size: 14px;
+    font-size: 12px;
   }
   .loc {
     font-size: 10px;
@@ -528,9 +532,6 @@
     left: -3%;
     bottom: -5%;
   }
-}
-.kern {
-  margin-left: 0.038em;
 }
 .language:hover {
   text-decoration: underline;

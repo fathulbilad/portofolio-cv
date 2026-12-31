@@ -36,16 +36,16 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Each of the three banking apps had a separate frontend and backend. We needed to release them independently and know that the build we tested was the one users would validate.",
+          problem: "Each of the three banking apps has its own frontend and backend. I built pipelines for all six codebases so we could release each one independently and give users the exact build that passed integration testing.",
           architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
-            "Developed and maintained three applications with Vue 3 and Node.js, from participant registration and approvals to payment consent and one-time password verification.",
-            "Enforced role-based permissions in both the interface and the API. Integrated the services with Oracle through TypeORM and used Redis caching and batched lookups to reduce repeated queries.",
-            "Independently designed and built CI/CD pipelines for all six codebases. Used Forgejo Actions to validate and package changes, Podman to build images and Helm to deploy them on OpenShift.",
+            "Built participant registration, admin approvals, payment consent and one-time password verification across three banking apps with Vue 3 and Node.js.",
+            "Checked permissions in both the interface and the API so only authorized users could approve requests. Integrated the services with Oracle through TypeORM and used Redis caching and batched lookups to reduce repeated queries.",
+            "Independently designed and built the CI/CD pipelines. Used Forgejo Actions to validate changes, Podman to build images and Helm to deploy them on OpenShift.",
             "Moved frontend settings to runtime and verified image digests before promoting builds from system integration testing to user acceptance testing. Documented separate manual releases for preproduction and production.",
           ],
           impact: [
-            "Teams could release a backend change without redeploying the frontend and move the same tested image into user acceptance testing.",
+            "Teams could ship an API fix without redeploying the frontend. The same image went through both rounds of testing without a rebuild.",
             "Standardized configuration across six deployment targets and wrote release checklists and rollback guides for other engineers.",
             "Restored sign-in after a release by correcting the OpenResty and NGINX rules that served outdated frontend files.",
           ],
@@ -215,7 +215,7 @@ export const translations = {
       },
       cards: [
         {
-          problem: "Ketiga aplikasi perbankan ini masing-masing punya frontend dan backend. Tim perlu merilis keduanya secara terpisah dan memastikan versi yang sudah diuji sama dengan versi yang akan diperiksa pengguna.",
+          problem: "Ketiga aplikasi perbankan ini punya frontend dan backend masing-masing. Saya membangun pipeline untuk keenam basis kode supaya tim bisa merilis tiap komponen secara terpisah dan pengguna bisa menguji versi yang sama persis dengan yang lolos uji integrasi.",
           architecture: ["Vue 3", "TypeScript", "Node.js", "Express", "TypeORM", "Oracle", "Redis", "Forgejo Actions", "Podman", "OpenShift", "Helm"],
           decisions: [
             "Mengembangkan dan memelihara tiga aplikasi dengan Vue 3 dan Node.js, dari pendaftaran dan persetujuan akun peserta hingga persetujuan pembayaran dan verifikasi OTP.",
@@ -224,7 +224,7 @@ export const translations = {
             "Memuat konfigurasi saat aplikasi berjalan dan memeriksa digest image sebelum memindahkannya dari uji integrasi sistem (SIT) ke uji penerimaan pengguna (UAT). Menyusun prosedur rilis manual terpisah untuk praproduksi dan produksi.",
           ],
           impact: [
-            "Tim bisa merilis frontend dan backend secara terpisah serta menguji image yang sama di SIT dan UAT.",
+            "Tim bisa merilis perbaikan API tanpa merilis ulang frontend. Image yang sama dipakai di SIT dan UAT tanpa perlu build ulang.",
             "Menyeragamkan konfigurasi di enam target deployment dan menulis daftar periksa rilis serta panduan rollback untuk engineer lain.",
             "Memulihkan akses login setelah rilis dengan memperbaiki aturan OpenResty dan NGINX yang menyajikan berkas frontend versi lama.",
           ],
