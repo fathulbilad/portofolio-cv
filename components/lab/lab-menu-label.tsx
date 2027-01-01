@@ -33,7 +33,7 @@ export function LabMenuLabel({ text, active, color, ink, highlight }: {
   ink: string;
   highlight?: MenuHighlight;
 }) {
-  return <div className={styles.type} data-menu-label>
+  return <div className={styles.type} data-menu-label={text}>
     <span>{text}</span>
     <div className={styles.menuHighlight} aria-hidden="true" data-visible={active && !!highlight}
       data-menu-highlight={highlight?.version}

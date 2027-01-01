@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { games, isLabSection, labSections, lifeEntries, type LabSection } from "@/lib/lab";
@@ -9,6 +8,8 @@ import pebble from "./vendor/pebble";
 import notch from "./vendor/notch";
 import { playSound, setSoundMuted, setSoundVolume } from "./vendor/react-bits-sound";
 import styles from "./lab.module.css";
+import { PosterInk, usePosterDrag } from "./poster";
+import { MobileRoom } from "./mobile-room";
 import { LabInk } from "./lab-ink";
 import { GamesGallery } from "./games-gallery";
 import { MusicRoom } from "./music-room";
@@ -42,14 +43,13 @@ function subscribeMedia(query: string, notify: () => void) {
 const subscribeLarge = (notify: () => void) => subscribeMedia(largeScreenQuery, notify);
 const subscribeReduced = (notify: () => void) => subscribeMedia("(prefers-reduced-motion: reduce)", notify);
 const noSection = () => null;
-const serverFalse = () => false;
 const serverTrue = () => true;
 const readLarge = () => window.matchMedia(largeScreenQuery).matches;
 const readReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Lab() {
   const section = useSyncExternalStore(subscribeNavigation, readSection, noSection);
-  const large = useSyncExternalStore(subscribeLarge, readLarge, serverFalse);
+  const large = useSyncExternalStore(subscribeLarge, readLarge, serverTrue);
   const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverTrue);
   const [mood, setMood] = useState<LabSection>("odds");
   const [highlights, setHighlights] = useState<Partial<Record<LabSection, MenuHighlight>>>({});
@@ -57,6 +57,7 @@ export function Lab() {
   const [sound, setSound] = useState(false);
   const [soundMessage, setSoundMessage] = useState("");
   const [wipe, setWipe] = useState<"cover" | "reveal" | null>(null);
+  const [pages, setPages] = useState<Partial<Record<LabSection, number>>>({});
   const [game, setGame] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [oddsShape, setOddsShape] = useState<string>();
@@ -158,17 +159,13 @@ export function Lab() {
     if (next) play();
   }
 
-  const gamePalette = section === "games" ? games[game].palette : null;
+  const posterDrag = usePosterDrag(preview);
+  const gamePalette = large && section === "games" ? games[game].palette : null;
 
   return <div className={styles.root} style={{ "--lab-paper": gamePalette?.paper ?? theme.color, "--lab-accent": gamePalette?.accent ?? theme.accent, "--lab-text": gamePalette?.text ?? theme.text, "--game-surface": gamePalette?.surface, "--game-muted": gamePalette?.muted } as CSSProperties} data-lab-mood={theme.id}>
-    <div className={styles.phone}>
-      <p className={styles.phoneEyebrow}>off duty.</p>
-      <h1>A little more room.</h1>
-      <p>This corner is made for desktop and tablet.<br />The phone-sized version is a story for another day.</p>
-      <Link href="/">← Back to my CV</Link>
-    </div>
-    <div className={`${styles.desktop} ${section ? styles.inRoom : ""} ${section === "games" ? styles.gamesScene : ""} ${section === "projects" ? styles.projectsScene : ""} ${section === "odds" ? styles.oddsScene : ""}`}>
-      <LabInk section={section} mood={mood} animated={large && !reduced} musicPlaying={section === "music" && musicPlaying} oddsContour={oddsShape} />
+    <div className={`${styles.stage} ${section ? styles.inRoom : ""} ${section === "games" ? styles.gamesScene : ""} ${section === "projects" ? styles.projectsScene : ""} ${section === "odds" ? styles.oddsScene : ""}`}>
+      {!section && <PosterInk mood={large ? "odds" : mood} reduced={reduced} />}
+      {large && <LabInk section={section} mood={mood} animated={!reduced} musicPlaying={section === "music" && musicPlaying} oddsContour={oddsShape} />}
       <div className={styles.grain} aria-hidden="true" />
       <header className={styles.utilities}>
         {section ? <button type="button" onClick={() => go(null)}>← <span>Menu</span></button> : <LabRouteLink href="/">← <span>CV</span></LabRouteLink>}
@@ -177,8 +174,8 @@ export function Lab() {
       <p className={styles.srOnly} role="status">{soundMessage}</p>
 
       {!section ? <main className={styles.entrance} id="lab-content">
-        <h1 className={styles.offDuty}>off duty.<span>a little corner<br />of my own.</span></h1>
-        <nav className={styles.menu} ref={menu} aria-label="Explore the Lab" onKeyDown={event => {
+        <h1 className={styles.offDuty}>off duty.<span>a little corner <br />of my own.</span></h1>
+        <nav {...(large ? {} : posterDrag)} className={styles.menu} ref={menu} aria-label="Explore the Lab" onKeyDown={event => {
           const links = Array.from(menu.current?.querySelectorAll("a") ?? []);
           const index = links.indexOf(document.activeElement as HTMLAnchorElement);
           if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
@@ -187,12 +184,36 @@ export function Lab() {
             links[next]?.focus();
           }
         }}>
-          {labSections.map((item, index) => <a key={item.id} href={`#${item.id}`} className={styles.menuLink} data-active={mood === item.id} style={{ "--menu-index": index } as CSSProperties} aria-label={item.title} onPointerEnter={() => preview(item.id, true)} onPointerMove={() => preview(item.id)} onFocus={event => preview(item.id, !highlights[item.id] || !event.currentTarget.matches(":hover"))} onClick={event => open(event, item.id)}>
+          {labSections.map((item, index) => <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={styles.menuLink}
+            data-active={mood === item.id}
+            style={{ "--menu-index": index } as CSSProperties}
+            aria-label={item.title}
+            draggable={large}
+            onPointerEnter={() => preview(item.id, large)}
+            onPointerMove={large ? () => preview(item.id) : undefined}
+            onFocus={event => preview(item.id, large && (!highlights[item.id] || !event.currentTarget.matches(":hover")))}
+            onClick={event => open(event, item.id)}
+          >
             <LabMenuLabel text={item.title} active={mood === item.id} color={item.color} ink={item.text} highlight={large ? highlights[item.id] : undefined} />
           </a>)}
         </nav>
-      </main> : <main key={section} className={`${styles.room} ${section === "life" ? styles.lifeRoom : ""} ${section === "games" ? styles.gamesRoom : ""} ${section === "music" ? styles.musicRoom : ""} ${section === "projects" ? styles.projectsRoom : ""} ${section === "odds" ? styles.oddsRoom : ""}`} id="lab-content" aria-labelledby="lab-heading">
-        {section === "games" ? <GamesGallery selected={game} onSelect={index => choose(setGame, index)} reduced={reduced} headingRef={heading} /> : section === "music" ? (large && <MusicRoom reduced={reduced} headingRef={heading} onSelectSound={play} onAlbumOpenChange={onAlbumOpenChange} onPlaybackChange={setMusicPlaying} />) : section === "projects" ? (large && <ProjectsRoom headingRef={heading} onSelectSound={play} onExplore={() => go("odds")} />) : section === "odds" ? (large && <OddsRoom reduced={reduced} headingRef={heading} onSelectSound={play} onInkChange={setOddsShape} />) : <>
+        <p className={styles.hint}><span aria-hidden="true">↕</span> Drag to peek <span>·</span> Tap to open</p>
+      </main> : !large ? <MobileRoom
+        key={section}
+        section={section}
+        headingRef={heading}
+        page={section === "games" ? game : pages[section] ?? 0}
+        onPage={index => {
+          play();
+          if (section === "games") setGame(index);
+          else setPages(previous => ({ ...previous, [section]: index }));
+        }}
+        onExplore={() => go("odds")}
+      /> : <main key={section} className={`${styles.room} ${section === "life" ? styles.lifeRoom : ""} ${section === "games" ? styles.gamesRoom : ""} ${section === "music" ? styles.musicRoom : ""} ${section === "projects" ? styles.projectsRoom : ""} ${section === "odds" ? styles.oddsRoom : ""}`} id="lab-content" aria-labelledby="lab-heading">
+        {section === "games" ? <GamesGallery selected={game} onSelect={index => choose(setGame, index)} reduced={reduced} headingRef={heading} /> : section === "music" ? <MusicRoom reduced={reduced} headingRef={heading} onSelectSound={play} onAlbumOpenChange={onAlbumOpenChange} onPlaybackChange={setMusicPlaying} /> : section === "projects" ? <ProjectsRoom headingRef={heading} onSelectSound={play} onExplore={() => go("odds")} /> : section === "odds" ? <OddsRoom reduced={reduced} headingRef={heading} onSelectSound={play} onInkChange={setOddsShape} /> : <>
         <div className={styles.roomIntro}>
           <h1 id="lab-heading" ref={heading} tabIndex={-1}>{theme.title}</h1>
           <p className={styles.subtitle}>{theme.subtitle}</p>

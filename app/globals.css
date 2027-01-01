@@ -77,7 +77,6 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
 .lab-route-transition[data-reduced="true"][data-route-phase="reveal"] { animation: fade-out 220ms both !important; }
 @keyframes lab-route-cover { from { translate: -110% 0; } to { translate: 0 0; } }
 @keyframes lab-route-reveal { from { translate: 0 0; } to { translate: 110% 0; } }
-@media (max-width: 767px), (hover: none) and (max-height: 500px) { .lab-entry { display: none; } }
 .language-toggle { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 10px 6px; color: #71808b; font-size: 12px; }
 .language-toggle .active { color: var(--ink); font-weight: 800; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; min-height: 42px; padding: 8px; border: 1px solid #1a253315; background: #ffffff80; border-radius: 11px; color: var(--ink); }
@@ -421,16 +420,27 @@ html[data-cv-welcome="revealing"] .welcome-content { visibility: hidden; }
   .certificate-fan { height: 175px; }
   .certificate-fan-card { width: 90px; height: 90px; border-radius: 16px; transform: translateX(calc(var(--fan-offset) * 35px)) rotate(calc(var(--fan-offset) * 5deg)); }
 }
+@media (max-width: 640px) {
+  .site-header { width: calc(100% - 32px); flex-wrap: wrap; row-gap: 8px; }
+  .header-actions { gap: 8px; }
+  .lab-entry { min-height: 44px; }
+  .header-cv { min-width: 40px; padding: 10px; }
+  .header-cv span { display: none; }
+}
+@media (max-width: 420px) {
+  .site-header .brand-caption { display: none; }
+  .site-header .brand { flex-shrink: 0; }
+}
+@media (max-width: 369px) {
+  .site-header .brand > span:last-child { display: none; }
+}
 @media (max-width: 560px) {
   .site-header, .site-footer { width: calc(100% - 32px); }
   .site-header { padding: 20px 0 10px; }
   .brand { font-size: 13px; gap: 9px; }
   .brand-mark { width: 36px; height: 36px; font-size: 21px; border-radius: 11px; }
   .brand-caption { font-size: 9px; }
-  .header-actions { gap: 8px; }
   .github-link { display: none; }
-  .header-cv { min-width: 40px; padding: 10px; }
-  .header-cv span { display: none; }
   .language-toggle { gap: 5px; font-size: 11px; }
   .home-intro { padding: 13px 0 17px; font-size: 11px; }
   .home-intro > span { display: none; }

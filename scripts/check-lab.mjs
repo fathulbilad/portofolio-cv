@@ -193,14 +193,36 @@ try {
   }
   browser(["set", "viewport", "390", "844"]);
   open("/lab");
-  assert.equal(evaluate(() => document.querySelector('nav[aria-label="Explore the Lab"]').getClientRects().length), 0, "The desktop Lab is hidden on phones.");
-  assert.ok(evaluate(() => [...document.querySelectorAll("h1")].some(heading => heading.getClientRects().length > 0 && heading.textContent === "A little more room.")));
-  assert.equal(evaluate(() => document.querySelectorAll('[data-menu-highlight] > div').length), 0, "No highlight animation mounts on phones.");
-  open("/lab#music");
-  assert.equal(evaluate(() => document.querySelectorAll('[aria-label="Choose a record"], iframe[src*="open.spotify.com"]').length), 0, "The Music wheel and player are not mounted on phones.");
-  // The responsive .lab-entry belongs to the standalone section header.
+  menuReady();
+  wait("!!document.querySelector('#poster-wave') && !document.querySelector('#lab-ink-path')");
+  assert.ok(evaluate(() => [...document.querySelectorAll("#lab-content nav a")].every(link => {
+    const rect = link.getBoundingClientRect();
+    return rect.height >= 44 && rect.top >= 0 && rect.bottom <= innerHeight;
+  })), "All five touch targets fit the poster.");
+  assert.equal(evaluate(() => document.querySelectorAll('[data-menu-highlight] > div').length), 0, "No desktop highlight animation mounts on phones.");
+  // A drag should preview the destination without following the starting link.
+  browser(["mouse", "move", "110", "700"]);
+  browser(["mouse", "down"]);
+  browser(["mouse", "move", "110", "320"]);
+  browser(["mouse", "up"]);
+  wait("document.querySelector('[data-lab-mood]').dataset.labMood === 'life'");
+  assert.equal(evaluate(() => location.hash), "");
+  for (const id of Object.keys(moods)) {
+    browser(["click", `a[href="#${id}"]`]);
+    roomReady(id);
+    assert.equal(evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    browser(["click", 'button[aria-label="Next item"]']);
+    assert.ok(evaluate(() => document.querySelector('#lab-content [aria-live]').textContent.startsWith("02 /")));
+    browser(["click", 'button[aria-label="Previous item"]']);
+    assert.ok(evaluate(() => document.querySelector('#lab-content [aria-live]').textContent.startsWith("01 /")));
+    escaped();
+    assert.equal(evaluate(() => document.activeElement.getAttribute("href")), `#${id}`);
+  }
+  open("/lab#music"); roomReady("music");
+  assert.equal(evaluate(() => document.querySelectorAll('[aria-label="Choose a record"], iframe[src*="open.spotify.com"]').length), 0, "Phones use record links without loading the desktop player.");
+  assert.ok(evaluate(() => !!document.querySelector('#lab-content a[href^="https://open.spotify.com/"]')));
   open("/about");
-  assert.equal(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length), 0, "The section header entry is hidden on phones.");
+  assert.ok(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length) > 0, "The section header entry is visible on phones.");
   browser(["set", "viewport", "1024", "768"]);
   assert.ok(evaluate(() => document.querySelector('a[href="/lab"]').getClientRects().length) > 0, "The CV entry is visible on tablet.");
   open("/");
@@ -226,7 +248,7 @@ try {
   assert.equal(evaluate(() => document.querySelector('.lab-route-transition')?.getAttribute('data-reduced')), "true", "Reduced motion gets the route fade.");
   wait(`location.pathname === '/' && !document.querySelector('.lab-route-transition')`);
   open("/lab#unknown"); menuReady();
-  console.log("Lab passed: five animated silhouettes and palettes; rapid hover changes; menu contrast; sections; sample selections; images; keyboard focus; Back/Forward; opt-in sound; desktop/tablet layouts; phone entry hidden; CV/Lab route transition; reduced motion; invalid hash recovery.");
+  console.log("Lab passed: five animated silhouettes and palettes; rapid hover changes; menu contrast; sections; sample selections; images; keyboard focus; Back/Forward; opt-in sound; desktop/tablet layouts; mobile poster and pagination; CV/Lab route transition; reduced motion; invalid hash recovery.");
 } catch (error) {
   try {
     console.error(evaluate(() => ({ url: location.href, hidden: document.hidden, active: document.activeElement?.outerHTML.slice(0, 200), routePhase: document.querySelector('.lab-route-transition')?.getAttribute('data-route-phase'), inert: document.querySelectorAll('[inert]').length, sound: document.querySelector('[aria-label*="interface sounds"]')?.outerHTML.slice(0, 200), contexts: window.__labAudioContexts, audio: window.AudioContext.name, mood: document.querySelector("[data-lab-mood]")?.getAttribute("data-lab-mood"), images: [...document.querySelectorAll("#lab-content img")].map(img => ({ src: img.currentSrc, complete: img.complete, width: img.naturalWidth, box: img.getBoundingClientRect().toJSON() })) })));

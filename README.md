@@ -28,7 +28,7 @@ At widths of 900px and above, Certificates, Education and Contact open bottom dr
 ## Off duty / Lab
 
 `/lab` is the personal side of the site. Its five destinations are Life Lately,
-Games, Music, Projects, and Odds & Ends. The entrance leaves the left side open
+Games, Music, Projects, and Odds & Ends. The desktop entrance leaves the left side open
 around “off duty. / a little corner / of my own.” Hover and keyboard focus change
 the palette and morph the black contour over 500ms. The shapes include soft ink for Life Lately,
 angular cuts for Games, a long wave for Music, folded planes for Projects, and
@@ -132,14 +132,16 @@ it. Returning to the CV uses the same handoff; reduced motion uses a short opaci
 Escape and the Menu button return to the entrance. URL fragments support direct
 links, refresh, and browser Back/Forward. Reduced motion skips the wipes and morphs.
 The first menu mood is pink.
-The menu and detail views share one persistent ink path with matching curve
+The desktop menu and detail views share one persistent ink path with matching curve
 segments. Returning from any section morphs the solid fill and halftone edge
 together, with visible movement continuing after the page wipe clears. Life
 Lately also retains its existing slide to the right.
 
-The homepage links to the Playground at all widths. Standalone section headers
-hide the link below 768px and on short touch-only landscape screens. Phones
-visiting the Playground see a return link to the CV.
+The homepage and standalone section headers link to the Playground at all widths.
+Phones use the vertical Poster menu. Drag across the five labels to preview
+their ink and colors, then tap a label to enter. Swipe horizontally or use the
+arrows to browse each collection. Longer conversations scroll vertically.
+On phones the record links open Spotify directly.
 
 - `lib/lab.ts`: game and record picks, starter personal notes, colors, and project
   links. The selected games, Geese album, and Tinashe album were requested by the site owner;
@@ -168,7 +170,7 @@ node scripts/check-projects.mjs http://127.0.0.1:3105
 The check exercises palettes, animated contours, rapid hovering, matching label
 highlights, fresh patterns on re-entry, stable patterns during pointer movement, menu contrast,
 sections, selections, artwork loading, focus restoration, browser history,
-opt-in sound, tablet layouts, hidden phone entry, reduced motion, and invalid URL
+opt-in sound, tablet layouts, mobile menu and pagination, reduced motion, and invalid URL
 fragment recovery.
 The motion check compares idle frame intervals with three rapid sweeps through
 the menu at 2208 × 900 and a device pixel ratio of 2. Run it on a quiet machine
