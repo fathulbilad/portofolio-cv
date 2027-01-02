@@ -72,10 +72,8 @@ try {
     assert.ok(frames.length > 4, `${id} morphs through intermediate contours instead of jumping.`);
     contours.push(frames.at(-1));
     wait(`getComputedStyle(document.querySelector('a[href="#${id}"] [data-menu-highlight]')).opacity === '1'`);
-    assert.equal(evaluate(() => getComputedStyle(document.querySelector('a[data-active="true"] [data-menu-highlight] > div')).backgroundColor), color, "The label highlight matches the left-hand background.");
-    const highlight = evaluate(() => document.querySelector('a[data-active="true"] [data-menu-highlight]').dataset.menuHighlight);
-    browser(["hover", `a[href="#${id}"]`]);
-    assert.equal(evaluate(() => document.querySelector('a[data-active="true"] [data-menu-highlight]').dataset.menuHighlight), highlight, "Moving within a label never reshuffles its highlight.");
+    assert.equal(evaluate(() => document.querySelector('a[data-active="true"] [data-menu-highlight]').textContent),
+      String(contours.length).padStart(2, "0"), "The active ticket matches the room number.");
     assert.equal(evaluate(() => {
       const path = document.getElementById("lab-ink-path");
       const inverse = path.getScreenCTM().inverse();
@@ -87,6 +85,18 @@ try {
     browser(["click", `a[href="#${id}"]`]);
     roomReady(id);
     assert.equal(evaluate(() => document.activeElement.id), "lab-heading", "Focus enters each section.");
+    assert.ok(evaluate(() => {
+      const details = {
+        life: "article h3",
+        games: '[aria-label="Choose a game"] button > span:last-child > span:first-child',
+        music: '[role="option"] > span',
+        projects: '[data-folder-item] [class*="paperTitle"]',
+        odds: '[data-voice] [class*="contactName"] > span:last-child',
+      };
+      const labels = [...document.querySelectorAll(details[location.hash.slice(1)])];
+      const face = getComputedStyle(document.getElementById("lab-heading")).fontFamily;
+      return labels.length > 0 && labels.every(el => getComputedStyle(el).fontFamily === face);
+    }), "Desktop detail labels use the current room face.");
     if (id !== "odds") wait(`Array.from(document.querySelectorAll('#lab-content img')).every(img => img.complete && img.naturalWidth > 0)`);
     if (id === "games") {
       const gameTitles = ["Bloodborne", "ULTRAKILL", "Terraria", "Darkest Dungeon 1", "Resident Evil 4 Remake", "Hollow Knight"];
@@ -160,11 +170,16 @@ try {
     assert.equal(evaluate(() => document.activeElement.getAttribute("href")), `#${id}`, "Focus returns to the opener.");
   }
   assert.equal(new Set(contours).size, 5, "Every menu has a distinct silhouette.");
-  browser(["hover", 'a[href="#life"]']);
-  const firstHighlight = evaluate(() => [...document.querySelector('a[href="#life"] [data-menu-highlight]').children].map(mark => mark.style.clipPath));
-  browser(["hover", 'a[href="#games"]']);
-  browser(["hover", 'a[href="#life"]']);
-  assert.notDeepEqual(evaluate(() => [...document.querySelector('a[href="#life"] [data-menu-highlight]').children].map(mark => mark.style.clipPath)), firstHighlight, "Re-entering a label creates a fresh partial highlight.");
+  const roomFont = () => evaluate(() => getComputedStyle(document.querySelector("#lab-heading")).fontFamily);
+  const fonts = [];
+  for (let i = 0; i < 4; i++) {
+    browser(["click", 'a[href="#life"]']);
+    roomReady("life");
+    fonts.push(roomFont());
+    escaped();
+  }
+  assert.equal(new Set(fonts.slice(0, 3)).size, 3, "Three faces rotate across visits.");
+  assert.equal(fonts[3], fonts[0], "The rotation wraps on the fourth entry.");
   foreground();
   trackInk();
   for (const id of Object.keys(moods)) browser(["hover", `a[href="#${id}"]`]);
@@ -199,7 +214,7 @@ try {
     const rect = link.getBoundingClientRect();
     return rect.height >= 44 && rect.top >= 0 && rect.bottom <= innerHeight;
   })), "All five touch targets fit the poster.");
-  assert.equal(evaluate(() => document.querySelectorAll('[data-menu-highlight] > div').length), 0, "No desktop highlight animation mounts on phones.");
+  assert.equal(evaluate(() => document.querySelectorAll('nav [data-menu-label] svg').length), 5, "Each poster row has cutout lettering.");
   // A drag should preview the destination without following the starting link.
   browser(["mouse", "move", "110", "700"]);
   browser(["mouse", "down"]);
@@ -211,7 +226,9 @@ try {
     browser(["click", `a[href="#${id}"]`]);
     roomReady(id);
     assert.equal(evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    const entryFont = roomFont();
     browser(["click", 'button[aria-label="Next item"]']);
+    assert.equal(roomFont(), entryFont, "Paging keeps the current face.");
     assert.ok(evaluate(() => document.querySelector('#lab-content [aria-live]').textContent.startsWith("02 /")));
     browser(["click", 'button[aria-label="Previous item"]']);
     assert.ok(evaluate(() => document.querySelector('#lab-content [aria-live]').textContent.startsWith("01 /")));
@@ -239,7 +256,7 @@ try {
   wait("document.querySelector('[data-lab-mood]').dataset.labMood === 'music'");
   assert.ok(settledInk().length <= 2, "Reduced motion changes contour without intermediate animation frames.");
   assert.equal(evaluate(() => getComputedStyle(document.querySelector('a[href="#music"] [data-menu-highlight]')).opacity), "1", "Keyboard focus reveals the highlight immediately with reduced motion.");
-  assert.equal(evaluate(() => [...document.querySelector('a[href="#music"] [data-menu-highlight]').children].every(mark => getComputedStyle(mark).maskImage === "none")), true, "Reduced motion skips the highlight wipe.");
+  assert.equal(evaluate(() => document.querySelector("nav").getAnimations({ subtree: true }).length), 0, "Reduced motion skips ticket and letter animations.");
   browser(["click", 'a[href="#life"]']); roomReady("life");
   assert.equal(evaluate(() => !!document.querySelector("[data-phase]")), false, "Reduced motion skips the ink wipe.");
   escaped();

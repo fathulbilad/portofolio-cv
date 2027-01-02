@@ -114,7 +114,7 @@ export function MobileRoom(props: Props) {
     onPage(next);
   }
 
-  return <main id="lab-content" className={styles.room} aria-labelledby="lab-heading"
+  return <main id="lab-content" className={styles.room} data-section={section} aria-labelledby="lab-heading"
     onKeyDown={event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();

@@ -16,7 +16,8 @@ import { MusicRoom } from "./music-room";
 import { ProjectsRoom } from "./projects-room";
 import { OddsRoom } from "./odds-room";
 import { LabRouteLink } from "@/components/portfolio/lab-route-transition";
-import { LabMenuLabel, createMenuHighlight, type MenuHighlight } from "./lab-menu-label";
+import { LabMenuLabel, OffDutyMark } from "./lab-menu-label";
+import { useRoomType } from "./room-type";
 
 const navigationEvent = "lab:navigate";
 const largeScreenQuery = "(min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine)";
@@ -52,8 +53,7 @@ export function Lab() {
   const large = useSyncExternalStore(subscribeLarge, readLarge, serverTrue);
   const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverTrue);
   const [mood, setMood] = useState<LabSection>("odds");
-  const [highlights, setHighlights] = useState<Partial<Record<LabSection, MenuHighlight>>>({});
-  const highlightVersion = useRef(0);
+  const { name, style, prepare } = useRoomType(section);
   const [sound, setSound] = useState(false);
   const [soundMessage, setSoundMessage] = useState("");
   const [wipe, setWipe] = useState<"cover" | "reveal" | null>(null);
@@ -98,6 +98,7 @@ export function Lab() {
 
   const go = useCallback((next: LabSection | null) => {
     if (transitioning.current) return;
+    if (next) prepare(next);
     play();
     const change = () => {
       window.history.pushState(null, "", `${window.location.pathname}${window.location.search}${next ? `#${next}` : ""}`);
@@ -114,7 +115,7 @@ export function Lab() {
         transitioning.current = false;
       }, 320));
     }, 190));
-  }, [play, reduced]);
+  }, [play, reduced, prepare]);
 
   useEffect(() => {
     if (section) {
@@ -136,12 +137,8 @@ export function Lab() {
   }, []);
 
   function choose<T>(setter: (value: T) => void, value: T) { play(); setter(value); }
-  function preview(id: LabSection, refreshHighlight = false) {
+  function preview(id: LabSection) {
     if (mood !== id) { setMood(id); play("hover"); }
-    if (refreshHighlight) {
-      const next = createMenuHighlight(++highlightVersion.current);
-      setHighlights(previous => ({ ...previous, [id]: next }));
-    }
   }
   function open(event: MouseEvent<HTMLAnchorElement>, id: LabSection) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -162,7 +159,7 @@ export function Lab() {
   const posterDrag = usePosterDrag(preview);
   const gamePalette = large && section === "games" ? games[game].palette : null;
 
-  return <div className={styles.root} style={{ "--lab-paper": gamePalette?.paper ?? theme.color, "--lab-accent": gamePalette?.accent ?? theme.accent, "--lab-text": gamePalette?.text ?? theme.text, "--game-surface": gamePalette?.surface, "--game-muted": gamePalette?.muted } as CSSProperties} data-lab-mood={theme.id}>
+  return <div className={styles.root} data-room-font={name} style={{ ...style, "--lab-paper": gamePalette?.paper ?? theme.color, "--lab-accent": gamePalette?.accent ?? theme.accent, "--lab-text": gamePalette?.text ?? theme.text, "--game-surface": gamePalette?.surface, "--game-muted": gamePalette?.muted } as CSSProperties} data-lab-mood={theme.id}>
     <div className={`${styles.stage} ${section ? styles.inRoom : ""} ${section === "games" ? styles.gamesScene : ""} ${section === "projects" ? styles.projectsScene : ""} ${section === "odds" ? styles.oddsScene : ""}`}>
       {!section && <PosterInk mood={large ? "odds" : mood} reduced={reduced} />}
       {large && <LabInk section={section} mood={mood} animated={!reduced} musicPlaying={section === "music" && musicPlaying} oddsContour={oddsShape} />}
@@ -174,7 +171,7 @@ export function Lab() {
       <p className={styles.srOnly} role="status">{soundMessage}</p>
 
       {!section ? <main className={styles.entrance} id="lab-content">
-        <h1 className={styles.offDuty}>off duty.<span>a little corner <br />of my own.</span></h1>
+        <h1 className={styles.offDuty} aria-label="Off duty. A little corner of my own."><OffDutyMark /><span>a little corner of my own.</span></h1>
         <nav {...(large ? {} : posterDrag)} className={styles.menu} ref={menu} aria-label="Explore the Lab" onKeyDown={event => {
           const links = Array.from(menu.current?.querySelectorAll("a") ?? []);
           const index = links.indexOf(document.activeElement as HTMLAnchorElement);
@@ -189,15 +186,14 @@ export function Lab() {
             href={`#${item.id}`}
             className={styles.menuLink}
             data-active={mood === item.id}
-            style={{ "--menu-index": index } as CSSProperties}
             aria-label={item.title}
             draggable={large}
-            onPointerEnter={() => preview(item.id, large)}
+            onPointerEnter={() => preview(item.id)}
             onPointerMove={large ? () => preview(item.id) : undefined}
-            onFocus={event => preview(item.id, large && (!highlights[item.id] || !event.currentTarget.matches(":hover")))}
+            onFocus={() => preview(item.id)}
             onClick={event => open(event, item.id)}
           >
-            <LabMenuLabel text={item.title} active={mood === item.id} color={item.color} ink={item.text} highlight={large ? highlights[item.id] : undefined} />
+            <LabMenuLabel index={index} />
           </a>)}
         </nav>
         <p className={styles.hint}><span aria-hidden="true">↕</span> Drag to peek <span>·</span> Tap to open</p>
@@ -226,7 +222,7 @@ export function Lab() {
         </div>
         </>}
       </main>}
-      {wipe && <div className={styles.wipe} data-phase={wipe} aria-hidden="true"><span>off duty.</span></div>}
+      {wipe && <div className={styles.wipe} data-phase={wipe} aria-hidden="true">{large ? <OffDutyMark /> : <span>off duty.</span>}</div>}
     </div>
   </div>;
 }

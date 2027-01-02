@@ -97,14 +97,16 @@ desktop and tablet.
 React Bits is the reference for Lab components, animation, and interface sounds.
 The gallery uses the official [Fade Content](https://reactbits.dev/animations/fade-content)
 component for captions and the [Carousel](https://reactbits.dev/components/carousel)
-fade/selection pattern for the preview and shelf. Menu labels use broken marker
-highlights in the same color as their left-hand background. Every pointer entry
-or keyboard focus generates fresh irregular strokes with gaps; pointer movement
-within a label keeps its pattern stable. Letters over a stroke use its contrasting
-ink color, while uncovered portions remain ivory. React Bits
-[Animated Content](https://reactbits.dev/animations/animated-content) reveals the
-strokes with short staggered wipes; reduced motion shows them immediately.
-This replaces the previous Tech Text glyph effect. Interface sounds
+fade/selection pattern for the preview and shelf. The menu uses original SVG lettering and
+numbered tickets. Focus, hover and touch previews animate the same lettering.
+Reduced motion shows the selected ticket immediately.
+
+Each room cycles through three display faces on entry. The selection stays
+fixed during paging and resizing and resets when the Playground unmounts.
+The type settings live in `components/lab/room-type.ts`. The Latin WOFF2 files
+from Fontsource are served locally, with notices in `public/lab/font-licenses.txt`.
+
+Interface sounds
 come from [Sound Lab](https://reactbits.dev/tools/sound-lab). Music uses
 [Option Wheel](https://reactbits.dev/components/option-wheel) and
 [Animated Content](https://reactbits.dev/animations/animated-content). Keep these references
@@ -167,8 +169,8 @@ node scripts/check-lab-return.mjs http://127.0.0.1:3105
 node scripts/check-projects.mjs http://127.0.0.1:3105
 ```
 
-The check exercises palettes, animated contours, rapid hovering, matching label
-highlights, fresh patterns on re-entry, stable patterns during pointer movement, menu contrast,
+The check exercises palettes, animated contours, rapid hovering, numbered tickets,
+room font rotation, stable typography during paging, menu contrast,
 sections, selections, artwork loading, focus restoration, browser history,
 opt-in sound, tablet layouts, mobile menu and pagination, reduced motion, and invalid URL
 fragment recovery.

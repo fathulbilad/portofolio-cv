@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "Lab caveat";
+  src: url("./fonts/caveat.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab fraunces";
+  src: url("./fonts/fraunces.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab special-elite";
+  src: url("./fonts/special-elite.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab silkscreen";
+  src: url("./fonts/silkscreen.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab black-ops-one";
+  src: url("./fonts/black-ops-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab orbitron";
+  src: url("./fonts/orbitron.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab monoton";
+  src: url("./fonts/monoton.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab bodoni-moda";
+  src: url("./fonts/bodoni-moda.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab unbounded";
+  src: url("./fonts/unbounded.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab chakra-petch";
+  src: url("./fonts/chakra-petch.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab space-mono";
+  src: url("./fonts/space-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab archivo-black";
+  src: url("./fonts/archivo-black.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab permanent-marker";
+  src: url("./fonts/permanent-marker.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab rubik-mono-one";
+  src: url("./fonts/rubik-mono-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab chewy";
+  src: url("./fonts/chewy.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lab ibm-plex-mono";
+  src: url("./fonts/ibm-plex-mono.woff2") format("woff2");
+  font-display: swap;
+}

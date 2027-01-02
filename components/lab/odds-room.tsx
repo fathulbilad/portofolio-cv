@@ -69,7 +69,7 @@ export function OddsRoom({ reduced, headingRef, onSelectSound, onInkChange }: {
           choose(next);
         }}>
           <span className={styles.initial} aria-hidden="true">{item.initial}</span>
-          <span className={styles.contactCopy}><span className={styles.contactName}>
+          <span className={styles.contactCopy}><span className={styles.contactName} data-long={item.name.length > 9}>
             {opened && index === selected && <motion.span className={styles.contactMark} layoutId="odds-contact-mark" initial={false} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 450, damping: 36 }} aria-hidden="true" />}
             <span>{item.name}</span>
           </span><small>{item.teaser}</small></span>
